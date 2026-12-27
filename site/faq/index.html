@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ・トラブルシューティング — AllaganEye Stats</title>
-  <meta name="description" content="AllaganEye Stats のよくある質問：規約・安全性、SmartScreen 警告、警告バナーと DXGI/WGC 切替、排他フルスクリーン、途中起動、72人未満、バージョンアップ、バグ報告方法。">
+  <meta name="description" content="AllaganEye Stats のよくある質問：利用上の注意（自己責任）、署名なし EXE の警告、警告バナーと DXGI/WGC 切替、排他フルスクリーン、途中起動、72人未満、バージョンアップ、バグ報告方法。">
   <meta name="theme-color" content="#0a0e14">
   <link rel="canonical" href="https://log.allaganeye.cc/faq/">
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
@@ -62,7 +62,7 @@
         </section>
         <section class="nav-group">
           <h2>方針・履歴</h2>
-          <a href="../privacy/">プライバシー・規約遵守</a>
+          <a href="../privacy/">プライバシー・利用上の注意</a>
           <a href="../changelog/">更新履歴</a>
         </section>
       </nav>
@@ -77,16 +77,17 @@
       <h1>FAQ・トラブルシューティング</h1>
       <p class="page-lead">よくある質問と症状別の対処方法をまとめています。見出しをクリックして開閉できます。</p>
 
-      <h2 id="safety">安全性・規約・初回起動</h2>
+      <h2 id="safety">安全性・利用上の注意・初回起動</h2>
 
       <details open id="q-tos">
-        <summary>Q. FF14 の利用規約やセキュリティ面は大丈夫ですか？</summary>
-        <p>本ツールは Windows 標準の画面キャプチャ API（DXGI / WGC）のみを用いてリザルト画面を読み取ります。ゲームプロセス・メモリへのアクセス、クライアント改変、自動入力、オーバーレイ描画、最前面化は一切実装していません。ソースコードも <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a> で公開しています。</p>
+        <summary>Q. FF14 の利用規約に違反しませんか？使っても大丈夫ですか？</summary>
+        <p>本ツールは、スクウェア・エニックス社が禁止・問題視する行為（ゲームデータの改変・メモリや通信の解析、自動操作、戦闘中の攻略補助、画面上へのオーバーレイ等）を行うツールではありません。試合終了後に表示されるリザルト画面を、OBS 等の録画ソフトと同じく画面キャプチャで読み取って記録するだけの仕組みです。</p>
+        <p>ただし、FF14 の利用規約およびプロデューサー兼ディレクター吉田直樹氏の公式声明（「外部ツールの使用について」）にあるとおり、運営側が非公式ツールを個別に公認することはないため、<strong>公式公認ではなく各自の自己責任でお使いください</strong>（他プレイヤーへの誹謗中傷や晒し目的での利用はお控えください）。ソースコードも <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a> で公開しています。詳しくは <a href="../privacy/#disclaimer">プライバシー・利用上の注意</a> をご覧ください。</p>
       </details>
 
       <details open id="q-smartscreen">
-        <summary>Q. 初回起動時に「Windows によって PC が保護されました」と表示されます</summary>
-        <p>商用コード署名なしの配布物に対する Windows SmartScreen の標準警告です。公式配布元から取得し SHA-256 が一致することを確認のうえ、ZIP のプロパティで「許可する」にチェックを入れてから展開するか、警告画面の「詳細情報」→「実行」で起動してください。詳しくは <a href="../guide/setup/#smartscreen">SmartScreen 警告への対処</a> をご覧ください。</p>
+        <summary>Q. 起動時に「Windows によって PC が保護されました」などの警告が出ます</summary>
+        <p><code>allaganeye-stats.exe</code> は <strong>デジタル署名なし（未署名）</strong> の実行ファイルのため、初回起動時に Windows SmartScreen の標準的な警告画面が表示されます（ウイルス検知ではありません）。公式配布元（<code>log.allaganeye.cc</code> または GitHub Releases）から取得し SHA-256 が一致することを確認のうえ、ZIP のプロパティで「許可する」にチェックを入れてから展開するか、警告画面の「詳細情報」→「実行」で起動してください。詳しくは <a href="../guide/setup/#smartscreen">起動時に警告が出る理由と対処</a> をご覧ください。</p>
       </details>
 
       <h2 id="capture">画面認識・警告バナー・併用設定</h2>
@@ -170,7 +171,7 @@
         </a>
         <a class="pager-link pager-link--next" href="../privacy/">
           <span class="pager-dir">次へ →</span>
-          <span class="pager-title">プライバシー・規約遵守方針</span>
+          <span class="pager-title">プライバシー・利用上の注意</span>
         </a>
       </nav>
     </main>

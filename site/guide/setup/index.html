@@ -62,7 +62,7 @@
         </section>
         <section class="nav-group">
           <h2>方針・履歴</h2>
-          <a href="../../privacy/">プライバシー・規約遵守</a>
+          <a href="../../privacy/">プライバシー・利用上の注意</a>
           <a href="../../changelog/">更新履歴</a>
         </section>
       </nav>
@@ -120,12 +120,14 @@
 │   └── allaganeye_stats.sqlite3
 └── screenshots/            # 設定で「自動保存」を ON にした場合のみ自動作成</code></pre>
 
-      <h2 id="smartscreen">3. Windows のセキュリティ警告（SmartScreen）が出た場合</h2>
-      <div class="callout callout-warn" data-label="SMARTSCREEN · 初回起動時">
+      <h2 id="smartscreen">3. 起動時に Windows の警告（SmartScreen）が出る理由と対処</h2>
+      <div class="callout callout-warn" data-label="署名なし EXE · 初回起動時">
         <p>
-          AllaganEye Stats は個人開発の無償ツールのため商用コード署名を行っていません。そのため初回起動時に
-          「<strong>Windows によって PC が保護されました</strong>」という警告画面が表示されることがあります。
-          正規のダウンロード元（<code>log.allaganeye.cc</code> または公式 GitHub Releases）から取得し、SHA-256 が一致していることを確認したうえで、以下のいずれかで許可してください。
+          <strong><code>allaganeye-stats.exe</code> はデジタル署名なし（未署名）のため、初回起動時に Windows の警告画面（「Windows によって PC が保護されました」）が表示されます。</strong>
+        </p>
+        <p>
+          これは個人開発の無償ソフトで高価な商用コード署名証明書を購入していないため表示される、Windows 標準の確認画面です（ウイルス等の検知ではありません）。
+          必ず正規の配布元（<code>log.allaganeye.cc</code> または公式 GitHub Releases）から取得し、<a href="../../#download">SHA-256 一致確認コマンド</a>で <code>OK (一致)</code> となることを確認したうえで、以下のいずれかの方法で起動してください。
         </p>
       </div>
 
