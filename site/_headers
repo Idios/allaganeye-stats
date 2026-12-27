@@ -7,5 +7,13 @@
 /assets/*
   Cache-Control: public, max-age=604800
 
+/assets/style.css
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/site.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
 /releases.json
   Cache-Control: public, max-age=300
