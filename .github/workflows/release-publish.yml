@@ -17,9 +17,9 @@ jobs:
       CARGO_INCREMENTAL: '0'
       CARGO_TERM_COLOR: always
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -157,7 +157,7 @@ jobs:
 
       - name: Upload dry-run artifact (workflow_dispatch only)
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allaganeye-stats-v${{ steps.version.outputs.version }}-win64-portable
           path: dist-release/allaganeye-stats-v*-win64-portable.zip*
