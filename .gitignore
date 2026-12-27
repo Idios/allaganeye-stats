@@ -1,0 +1,36 @@
+# Local evaluation datasets & real gameplay captures (NEVER commit)
+local_eval/
+debug_captures/
+screenshots/
+*.mkv
+*.mp4
+*.avi
+*.mov
+
+# Runtime config & credentials (NEVER commit)
+config/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# Rust / Cargo
+/target/
+**/target/
+
+# Node / Frontend / Tauri
+node_modules/
+dist/
+dist-ssr/
+dist-release/
+*.local
+src-tauri/gen/
+
+# OS / Editor / Scratch
+.DS_Store
+Thumbs.db
+*.log
+tmp/
+.env
+.env.*

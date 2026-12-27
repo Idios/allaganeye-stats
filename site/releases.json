@@ -1,0 +1,17 @@
+{
+    "latest":  "0.1.0",
+    "releases":  [
+                     {
+                         "version":  "0.1.0",
+                         "status":  "released",
+                         "publishedAt":  "2026-12-27",
+                         "fileName":  "allaganeye-stats-v0.1.0-win64-portable.zip",
+                         "downloadUrl":  "https://log.allaganeye.cc/downloads/allaganeye-stats-v0.1.0-win64-portable.zip",
+                         "mirrorUrl":  "https://github.com/Idios/allaganeye-stats/releases/tag/v0.1.0",
+                         "sha256":  "c2f82bfe1ea45c1114d4f23fc24ac4e1e0f3408f85a420a5f7a4c4ea0a46bb6f",
+                         "sizeBytes":  5486634,
+                         "os":  "Windows 10 / 11 (64-bit, 非昇格)",
+                         "supportedPatches":  "FF14 Patch 7.x"
+                     }
+                 ]
+}

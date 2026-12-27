@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全体統計比較・Lodestone 認証 — AllaganEye Stats</title>
+  <meta name="description" content="未認証・戦績送信 OFF で利用できる全体統計比較の使い方と、任意参加の Lodestone 簡易認証・再認証・連携解除手順。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/guide/stats-and-auth/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="全体統計比較・Lodestone 認証 — AllaganEye Stats">
+  <meta property="og:description" content="送信不要の公開集計比較、任意参加の Lodestone 認証（ID 確認例 4424072）、送信範囲と連携解除手順。">
+  <meta property="og:url" content="https://log.allaganeye.cc/guide/stats-and-auth/">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="../../assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a href="../../">ホーム</a>
+        <a href="../setup/">導入・設定</a>
+        <a href="../capture/">キャプチャガイド</a>
+        <a class="active" aria-current="page" href="./">全体比較・認証</a>
+        <a href="../../faq/">FAQ</a>
+        <a href="../../privacy/">プライバシー</a>
+        <a href="../../changelog/">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell--docs">
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label="ドキュメント目次">
+        <section class="nav-group">
+          <h2>はじめに</h2>
+          <a href="../../">ホーム・ダウンロード</a>
+          <a href="../setup/">導入・設定・更新</a>
+          <a href="../capture/">確実な全リザルト収集</a>
+        </section>
+        <section class="nav-group">
+          <h2>連携・運用</h2>
+          <a class="active" aria-current="page" href="./">全体統計比較・認証</a>
+          <a href="../../faq/">FAQ・トラブル対処</a>
+        </section>
+        <section class="nav-group">
+          <h2>方針・履歴</h2>
+          <a href="../../privacy/">プライバシー・規約遵守</a>
+          <a href="../../changelog/">更新履歴</a>
+        </section>
+      </nav>
+
+      <div class="page-toc" id="page-toc" hidden>
+        <h2>このページ</h2>
+        <ul id="page-toc-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main" class="prose prose--doc">
+      <h1>全体統計比較・Lodestone 簡易認証</h1>
+      <p class="page-lead">
+        戦績データの送信や認証は完全に任意です。個人記録と公開統計との比較だけを使いたい場合は、認証手順を行う必要はありません。
+      </p>
+
+      <h2 id="compare">1. 戦績送信なし・未認証での全体統計比較</h2>
+      <div class="callout callout-info" data-label="登録不要 · OPEN COMPARE">
+        <p>
+          戦績データの送信や Lodestone 認証を行わなくても、<strong>起動直後から「統計・全体比較」タブ</strong>で
+          <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">FF14 フロントライン統計サイト</a>
+          の公開集計データと自分の平均戦績を比較できます。
+        </p>
+      </div>
+      <ul>
+        <li>パッチ別・ルール別・ジョブ別に、勝率・平均 K/D/A・与ダメージ・オブジェクト与ダメージ（砕氷戦）・総被ダメージ・総与ヒールを比較し、全体平均との差分を確認できます。</li>
+        <li>同じ画面の下部では「自分のジョブ別個人統計」もルール別に一覧できます。</li>
+        <li>公開集計データは概ね 1 時間ごとに更新され、オフライン時はローカルにキャッシュされた最新の公開統計を表示できます。</li>
+        <li>公開集計でサンプル数が少ないジョブ・ルールは、統計的信頼性を守るためデータ不足として非表示になります。</li>
+      </ul>
+
+      <figure class="diagram">
+        <img src="../../assets/screens/03-compare.svg" width="800" height="500" alt="統計・全体比較画面イメージ">
+        <figcaption>統計・全体比較タブのイメージ（サンプル数値）</figcaption>
+      </figure>
+
+      <h2 id="auth">2. 匿名戦績データの任意送信と Lodestone 認証</h2>
+      <p>
+        統計サイトの集計充実にご協力いただける場合のみ、設定画面から Lodestone 認証を行い
+        「検算通過済みの Full 戦績データを自動送信する」を ON にしてください（初期状態は <strong>OFF</strong>、v1 は日本 DC 限定）。
+      </p>
+      <ol class="step-list">
+        <li>
+          <strong>Lodestone ID を確認する</strong><br>
+          Lodestone にログインし、<code>マイメニュー</code> → <code>マイキャラクター</code> を開いた際にブラウザのアドレスバーに表示される数値を控えます
+          （例：<code>.../character/<strong>4424072</strong>/</code> の場合は <code>4424072</code>）。
+        </li>
+        <li>
+          <strong>ワンタイムコードを発行する</strong><br>
+          アプリの設定画面「統計サイトへの匿名戦績送信」欄に Lodestone ID を入力し、<code>ワンタイムコード発行</code> を押します。
+        </li>
+        <li>
+          <strong>自己紹介欄へ貼り付けて検証する</strong><br>
+          発行されたワンタイムコード（有効期限 60 分）を Lodestone のキャラクター自己紹介欄へ一時的に貼り付けて保存し、アプリ側で <code>認証を検証する</code> を押します。
+        </li>
+        <li>
+          <strong>完了後にコードを削除する</strong><br>
+          認証完了後は、Lodestone の自己紹介欄からワンタイムコードを削除して問題ありません。アプリ画面上にも自キャラクター名・ワールド名・Lodestone ID は表示されません。
+        </li>
+      </ol>
+
+      <h3>送信されるデータと送信されないデータ</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-ok">送信対象</span><br>（認証済＋送信 ON＋Full 検算済のみ）</td>
+              <td>ルール、マップ、試合時間、パッチ、3GC スコア・順位・内訳、匿名化された各参加者の GC・ジョブ・各種数値（K/D/A・与ダメ・オブジェクト与ダメ・被ダメ・与ヒール等）</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-no">送信されない</span></td>
+              <td>他プレイヤー名・ワールド名、自キャラクター名・ワールド名・DC 名、パーティ記号、どの行が自分かを示すフラグ、Lite 戦績、警告付き戦績、ローカルのタグ・メモ、任意保存スクリーンショット</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="manage">3. 再認証・連携解除・別 PC 移行</h2>
+      <div class="card">
+        <ul>
+          <li><strong>再インストール・別 PC へ移行した場合</strong>：同じ Lodestone ID でもう一度上記手順を実行すると安全に再認証でき、古いトークンは自動失効します。ローカル戦績も引き継ぎたい場合は <code>data/</code> フォルダを移行先へコピーしてください。</li>
+          <li><strong>連携解除</strong>：設定画面の <code>連携を解除する</code> ボタンで即座にサーバー側トークンを失効させ、ローカルの認証情報削除と送信 OFF 切替を行います。</li>
+          <li><strong>送信されるのは検算合格分のみ</strong>：1 件でも警告が付いた試合や Lite 収集は、送信 ON でも統計サイトへ送られません。</li>
+        </ul>
+      </div>
+
+      <nav class="doc-pager" aria-label="ページ送り">
+        <a class="pager-link" href="../capture/">
+          <span class="pager-dir">← 前へ</span>
+          <span class="pager-title">確実な全リザルト収集ガイド</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../../faq/">
+          <span class="pager-dir">次へ →</span>
+          <span class="pager-title">FAQ・トラブルシューティング</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="../../assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="../../">ホーム</a>
+      <a href="../setup/">導入・設定</a>
+      <a href="../capture/">キャプチャガイド</a>
+      <a href="../../faq/">FAQ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

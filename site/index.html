@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AllaganEye Stats — FF14 フロントライン戦績自動記録ツール</title>
+  <meta name="description" content="FF14 フロントラインのリザルト画面を画面キャプチャで自動記録し、個人戦績管理と統計サイト公開集計との比較ができる非侵入 Windows デスクトップツール。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="AllaganEye Stats — FF14 フロントライン戦績自動記録ツール">
+  <meta property="og:description" content="FF14 フロントラインのリザルト画面を画面キャプチャで自動記録。未認証・データ送信なしでも個人分析と統計サイト全体集計の比較ができます。">
+  <meta property="og:url" content="https://log.allaganeye.cc/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AllaganEye Stats",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "GameApplication",
+    "softwareVersion": "0.1.0",
+    "url": "https://log.allaganeye.cc/",
+    "downloadUrl": "https://log.allaganeye.cc/downloads/allaganeye-stats-v0.1.0-win64-portable.zip",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+</head>
+<body class="page-landing">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="./assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a class="active" aria-current="page" href="./">ホーム</a>
+        <a href="./guide/setup/">導入・設定</a>
+        <a href="./guide/capture/">キャプチャガイド</a>
+        <a href="./guide/stats-and-auth/">全体比較・認証</a>
+        <a href="./faq/">FAQ</a>
+        <a href="./privacy/">プライバシー</a>
+        <a href="./changelog/">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main id="main" class="prose prose--landing">
+      <!-- Hero -->
+      <section class="hero-section">
+        <div class="hero-frame">
+          <img src="./assets/hero.svg" width="1600" height="520" alt="ALLAGAN EYE STATS — FF14 フロントラインのリザルト画面を、試合ごとに自動で読み取り 個人分析と全体比較へ">
+        </div>
+
+        <div class="badge-strip" aria-label="ステータス情報">
+          <span class="allagan-badge">◇ RELEASE v0.1.0</span>
+          <span class="allagan-badge">◇ MIT LICENSE</span>
+          <span class="allagan-badge allagan-badge--cyan">◇ WINDOWS 10 / 11</span>
+          <span class="allagan-badge">◇ FFXIV フロントライン</span>
+        </div>
+
+        <p class="hero-kicker">古代アラガンの観測眼が、日々のフロントライン戦績を静かに刻む。</p>
+        <p class="hero-lead">
+          FF14 フロントラインのリザルト画面を画面キャプチャだけで自動記録する Windows 向けツールです。
+          未認証・データ送信なしでも、個人戦績の振り返りと
+          <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">FF14 フロントライン統計サイト</a>
+          の全体集計との比較ができます。
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" id="download-btn" href="https://log.allaganeye.cc/downloads/allaganeye-stats-v0.1.0-win64-portable.zip" download>ダウンロード (v0.1.0)</a>
+          <a class="btn btn-secondary" href="./guide/capture/">確実な全リザルト収集ガイド</a>
+          <a class="btn btn-secondary" href="./guide/setup/">導入・初回起動手順</a>
+        </div>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Quick Start -->
+      <section id="quickstart">
+        <h2 class="section-heading"><span class="gem">◆</span> クイックスタート <span class="en">· QUICK START</span></h2>
+
+        <div class="quickstart-grid">
+          <div class="qs-card">
+            <div class="qs-num" aria-hidden="true">❶</div>
+            <h3 class="qs-title">取得</h3>
+            <span class="qs-sub">DOWNLOAD</span>
+            <p>
+              上のダウンロードボタンから最新版 ZIP を取得します（ミラー：<a href="https://github.com/Idios/allaganeye-stats/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>）。
+            </p>
+          </div>
+          <div class="qs-card">
+            <div class="qs-num" aria-hidden="true">❷</div>
+            <h3 class="qs-title">展開・起動</h3>
+            <span class="qs-sub">UNPACK &amp; RUN</span>
+            <p>
+              <code>Program Files</code> 以外のフォルダ（例：<code>C:\Tools\allaganeye-stats</code>）へ展開し、<code>allaganeye-stats.exe</code> を起動します。起動時から自動で採取待機を開始します。
+            </p>
+          </div>
+          <div class="qs-card">
+            <div class="qs-num" aria-hidden="true">❸</div>
+            <h3 class="qs-title">記録</h3>
+            <span class="qs-sub">RECORD</span>
+            <p>
+              試合終了時にリザルト画面を 1〜2 秒表示するだけで自キャラ戦績を記録。<code>i</code> 内訳表示＋ゆっくりスクロールで全参加者データ（Full）も記録できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" data-label="ご注意 · SMARTSCREEN">
+          <p>
+            <strong>Windows のセキュリティ警告（SmartScreen）が表示された場合</strong><br>
+            初回起動時に「Windows によって PC が保護されました」と表示されることがあります。対処手順は
+            <a href="./guide/setup/#smartscreen">導入・設定ガイド「SmartScreen 警告への対処」</a>をご覧ください。
+          </p>
+        </div>
+
+        <div class="callout callout-info" data-label="必須設定 · SCREEN MODE">
+          <p>
+            <strong>FF14 のスクリーンモードは「仮想フルスクリーン」または「ウィンドウモード」に設定してください。</strong>
+            排他フルスクリーンモードは非対応です（そのまま採取するとアプリ上部に警告バナーが表示されます）。設定箇所は
+            <a href="./guide/setup/#screen-mode">FF14 の画面モード設定</a>をご確認ください。
+          </p>
+        </div>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Workflow -->
+      <section id="workflow">
+        <h2 class="section-heading"><span class="gem">◆</span> 記録の流れ <span class="en">· WORKFLOW</span></h2>
+        <p>
+          試合終了後のリザルト画面に対する操作に応じて、自キャラのみの「Lite 収集」と全参加者を検算して残す「Full 収集」を自動で切り替えます。
+          誤読や行飛びが疑われる場合は統計サイトへ送信せず、警告付きローカル記録として安全に保存します。
+        </p>
+        <figure class="diagram">
+          <img src="./assets/diagrams/collection-flow.svg" width="860" height="310" alt="Lite 収集・Full 収集・警告付きローカル記録の判定フロー図">
+          <figcaption>Lite 収集は表示するだけで完了。Full 収集は「i」ボタン内訳表示と先頭〜末尾のゆっくりスクロールで記録されます。</figcaption>
+        </figure>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Interface -->
+      <section id="interface">
+        <h2 class="section-heading"><span class="gem">◆</span> アプリ画面 <span class="en">· INTERFACE</span></h2>
+        <p>通常ウィンドウで静かに動作し、試合中やリザルト表示中に前面へ割り込むことはありません（画面はイメージ図・サンプル数値です）。</p>
+
+        <div class="screen-grid">
+          <figure class="screen-card">
+            <img src="./assets/screens/01-dashboard.svg" width="800" height="500" alt="ダッシュボード画面イメージ">
+            <figcaption>
+              <span class="screen-title">① ダッシュボード <span class="screen-en">DASHBOARD</span></span>
+              <span class="screen-desc">記録試合数・勝率・平均 K/D/A・与ダメージと直近の戦績一覧を日時付きで確認。任意保存したスクリーンショットも直接開けます。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="screen-card">
+            <img src="./assets/screens/02-match-detail.svg" width="800" height="500" alt="戦績詳細画面イメージ">
+            <figcaption>
+              <span class="screen-title">② 戦績一覧・詳細 <span class="screen-en">MATCH DETAIL</span></span>
+              <span class="screen-desc">3 陣営のスコア内訳と匿名化済みの参加者一覧を表示。ローカル専用のタグ・振り返りメモを試合ごとに残せます。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="screen-card">
+            <img src="./assets/screens/03-compare.svg" width="800" height="500" alt="統計・全体比較画面イメージ">
+            <figcaption>
+              <span class="screen-title">③ 統計・全体比較 <span class="screen-en">COMPARE</span></span>
+              <span class="screen-desc">未認証・送信 OFF のまま、統計サイトの公開集計（パッチ別・ルール別・ジョブ別）と自分の平均戦績の差分を比較できます。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="screen-card">
+            <img src="./assets/screens/04-settings.svg" width="800" height="500" alt="設定・統計サイト連携画面イメージ">
+            <figcaption>
+              <span class="screen-title">④ 設定・連携 <span class="screen-en">SETTINGS</span></span>
+              <span class="screen-desc">任意の Lodestone 認証と自動送信 ON/OFF、画面キャプチャ方式（DXGI / WGC）、任意スクリーンショット保存をまとめて管理できます。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Features -->
+      <section id="features">
+        <h2 class="section-heading"><span class="gem">◆</span> 特徴 <span class="en">· FEATURES</span></h2>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◇</span>
+            <h3>ゲームに干渉しない設計</h3>
+            <span class="feature-en">NON-INTRUSIVE</span>
+            <p>ゲームのメモリ読み取り・改変、自動入力、オーバーレイ表示や最前面化を一切行いません。</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◇</span>
+            <h3>送信不要で全体比較</h3>
+            <span class="feature-en">OPEN COMPARE</span>
+            <p>Lodestone 認証や戦績送信を OFF のままでも、公開統計と自分の平均戦績を比較できます。</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◇</span>
+            <h3>自動検算・信頼設計</h3>
+            <span class="feature-en">VERIFIED DATA</span>
+            <p>3GC 内訳検算やスクロール行飛び検知を通過した完全データ（Full）のみを匿名送信対象にします。</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◈</span>
+            <h3>プライバシー徹底保護</h3>
+            <span class="feature-en">PRIVACY FIRST</span>
+            <p>他プレイヤー名・ワールド名は保存も送信もしません。自キャラ識別情報もアプリ画面に表示しません。</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◈</span>
+            <h3>4K / HDR・全5ルール</h3>
+            <span class="feature-en">FULL COVERAGE</span>
+            <p>Windows HDR や 4K 高 DPI 環境に対応。フロントライン全 5 ルールと全 21 戦闘ジョブを自動認識します。</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◈</span>
+            <h3>任意スクショ保存</h3>
+            <span class="feature-en">LOCAL SNAPSHOT</span>
+            <p>既定 OFF。ON にするとリザルト画像をローカル専用フォルダへ自動保存し、戦績一覧からすぐ開けます。</p>
+          </div>
+        </div>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Download & Metadata -->
+      <section id="download">
+        <h2 class="section-heading"><span class="gem">◆</span> ダウンロード・動作環境 <span class="en">· DOWNLOAD</span></h2>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>バージョン</th><td id="release-version"><code>v0.1.0</code>（2026-12-27 公開）</td></tr>
+                <tr><th>ファイル名</th><td id="release-filename"><code>allaganeye-stats-v0.1.0-win64-portable.zip</code></td></tr>
+                <tr><th>ファイルサイズ</th><td id="release-size">5.23 MB（5,486,634 bytes）</td></tr>
+                <tr><th>動作環境</th><td>Windows 10 / 11 (64-bit) / 管理者権限不要 / FF14 日本語クライアント（Patch 7.x）</td></tr>
+                <tr><th>FF14 画面モード</th><td><strong>仮想フルスクリーン</strong> または <strong>ウィンドウモード</strong>（排他フルスクリーン非対応）</td></tr>
+                <tr><th>対応ルール・ジョブ</th><td>全 5 ルール（制圧戦・争奪戦・砕氷戦・終節戦・演習戦）・全 21 戦闘ジョブ</td></tr>
+                <tr><th>配布元</th><td><code>log.allaganeye.cc</code>（ミラー: <a id="mirror-link" href="https://github.com/Idios/allaganeye-stats/releases/tag/v0.1.0" target="_blank" rel="noopener">GitHub Releases</a>）</td></tr>
+                <tr><th>SHA-256 チェックサム</th><td><code id="sha256-val">c2f82bfe1ea45c1114d4f23fc24ac4e1e0f3408f85a420a5f7a4c4ea0a46bb6f</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>ダウンロードしたフォルダで PowerShell を開き、以下の 1 コマンドを実行して <code>OK (一致)</code> と表示されれば正規ファイルです：</p>
+
+          <div class="code-copy-header">
+            <span>PowerShell — SHA-256 一致確認</span>
+            <button type="button" class="copy-btn" data-copy-target="sha256-cmd" data-copy-status="copy-status">コマンドをコピー</button>
+          </div>
+          <pre><code id="sha256-cmd">if ((Get-FileHash .\allaganeye-stats-v0.1.0-win64-portable.zip -Algorithm SHA256).Hash -eq 'c2f82bfe1ea45c1114d4f23fc24ac4e1e0f3408f85a420a5f7a4c4ea0a46bb6f') { 'OK (一致)' } else { 'NG (不一致)' }</code></pre>
+          <p id="copy-status" class="sr-only" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Guides Directory -->
+      <section id="guides">
+        <h2 class="section-heading"><span class="gem">◆</span> ユーザーガイド <span class="en">· GUIDES</span></h2>
+
+        <div class="guide-grid">
+          <a class="card-link" href="./guide/setup/">
+            <span class="card-link-title">導入・設定・更新ガイド →</span>
+            <span class="card-link-desc">展開先とフォルダ構成、SmartScreen 警告の解除、画面モード・DXGI/WGC 設定、OBS 併用、データ引継ぎ更新、アンインストール手順。</span>
+          </a>
+          <a class="card-link" href="./guide/capture/">
+            <span class="card-link-title">確実な全リザルト収集ガイド →</span>
+            <span class="card-link-desc">Lite / Full の違い、確実に Full 収集を終える 5 ステップ、スクロール速度のコツ、警告コード別の回避策。</span>
+          </a>
+          <a class="card-link" href="./guide/stats-and-auth/">
+            <span class="card-link-title">全体統計比較・Lodestone 認証 →</span>
+            <span class="card-link-desc">送信なしでの全体比較の使い方、任意参加の Lodestone 認証手順（ID 確認例付き）、再認証・連携解除方法。</span>
+          </a>
+          <a class="card-link" href="./faq/">
+            <span class="card-link-title">FAQ・トラブルシューティング →</span>
+            <span class="card-link-desc">規約・安全性、警告バナー対処、途中起動・72 人未満・DRAW 対応、オフライン利用、不具合報告方法。</span>
+          </a>
+          <a class="card-link" href="./privacy/">
+            <span class="card-link-title">プライバシー・規約遵守方針 →</span>
+            <span class="card-link-desc">保存・送信データの範囲一覧、非侵入設計、手動修正や動画取込を実装しない理由、ライセンス表記。</span>
+          </a>
+          <a class="card-link" href="./changelog/">
+            <span class="card-link-title">更新履歴 →</span>
+            <span class="card-link-desc">バージョンごとの新機能・修正点、公開チェックサム履歴、対応パッチ状況。</span>
+          </a>
+        </div>
+      </section>
+
+      <img class="section-divider" src="./assets/divider.svg" width="1200" height="60" alt="">
+
+      <!-- Related Sister Tools -->
+      <section id="related">
+        <h2 class="section-heading"><span class="gem">◆</span> 関連サイト・姉妹ツール <span class="en">· RELATED</span></h2>
+
+        <div class="related-grid">
+          <div class="related-card">
+            <span class="feature-icon" aria-hidden="true">◇</span>
+            <h3>FL 戦績統計</h3>
+            <span class="feature-en">FLSTATS</span>
+            <p class="related-card-desc">パッチ別・ルール別・ジョブ別のフロントライン公開統計サイト。</p>
+            <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener"><strong>サイトを開く ↗</strong></a>
+          </div>
+          <div class="related-card">
+            <span class="feature-icon" aria-hidden="true">◇</span>
+            <h3>ALLAGAN EYE</h3>
+            <span class="feature-en">CLIP &amp; SPLIT</span>
+            <p class="related-card-desc">長時間録画を試合ごとの無劣化 MP4 へ自動分割・クリップ抽出する姉妹ツール。</p>
+            <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener"><strong>サイトを開く ↗</strong></a>
+          </div>
+          <div class="related-card">
+            <span class="feature-icon" aria-hidden="true">◇</span>
+            <h3>FL ルール早見表</h3>
+            <span class="feature-en">FRONTLINE RULES</span>
+            <p class="related-card-desc">フロントライン各ルールの基本仕様を素早く確認できる早見表。</p>
+            <a href="https://idios.github.io/kobutachan-ffxiv-research/frontline" target="_blank" rel="noopener"><strong>サイトを開く ↗</strong></a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div>◇ 連絡先 · CONTACT</div>
+          <div class="contact-links">
+            <a href="https://github.com/Idios/allaganeye-stats/issues" target="_blank" rel="noopener">GitHub Issues（バグ報告・要望）</a>
+            <a href="https://x.com/idioskobutachan" target="_blank" rel="noopener"><img class="x-logo" src="./assets/x-logo.svg" width="16" height="16" alt="">@idioskobutachan</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="./assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="./guide/setup/">導入・設定</a>
+      <a href="./guide/capture/">キャプチャガイド</a>
+      <a href="./faq/">FAQ</a>
+      <a href="./privacy/">プライバシー</a>
+      <a href="./changelog/">更新履歴</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="./assets/site.js" defer></script>
+</body>
+</html>

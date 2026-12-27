@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend (Format / Lint / Typecheck / Test / Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  rust-windows:
+    name: Rust Workspace (Fmt / Clippy / Test — Release & Debug-Capture)
+    runs-on: windows-latest
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npm run build
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Check rustfmt
+        run: cargo fmt --all -- --check
+      - name: Clippy (release-default features, no debug-capture)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Clippy (debug-capture feature)
+        run: cargo clippy -p allaganeye-stats --features debug-capture --all-targets -- -D warnings
+      - name: Test workspace (default features, verifies debug-capture excluded)
+        run: cargo test --workspace
+      - name: Test debug-capture build
+        run: cargo test -p allaganeye-stats --features debug-capture
+
+  site-and-privacy-audit:
+    name: Static Site Links & Public Repo Privacy Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check JS syntax and test Cloudflare Pages download proxy
+        run: |
+          node --check site/assets/site.js
+          node --check "functions/downloads/[[path]].js"
+          node --test tests/functions-downloads.test.mjs
+      - name: Validate static site pages and internal relative links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          site_dir = "site"
+          required = [
+              "index.html",
+              "404.html",
+              "_headers",
+              "robots.txt",
+              "sitemap.xml",
+              "releases.json",
+              "assets/style.css",
+              "assets/site.js",
+              "assets/icon.svg",
+              "assets/hero.svg",
+              "assets/divider.svg",
+              "assets/x-logo.svg",
+              "assets/diagrams/result-areas.svg",
+              "assets/diagrams/scroll-overlap.svg",
+              "assets/diagrams/collection-flow.svg",
+              "assets/screens/01-dashboard.svg",
+              "assets/screens/02-match-detail.svg",
+              "assets/screens/03-compare.svg",
+              "assets/screens/04-settings.svg",
+              "guide/capture/index.html",
+              "guide/setup/index.html",
+              "guide/stats-and-auth/index.html",
+              "faq/index.html",
+              "privacy/index.html",
+              "changelog/index.html",
+          ]
+          missing = [p for p in required if not os.path.exists(os.path.join(site_dir, p))]
+          if missing:
+              print("Missing site files:", missing)
+              sys.exit(1)
+          broken = []
+          for root, _, files in os.walk(site_dir):
+              for fn in files:
+                  if not fn.endswith(".html"):
+                      continue
+                  full = os.path.join(root, fn)
+                  html = open(full, encoding="utf-8").read()
+                  for attr, target in re.findall(r'(href|src)="([^"]+)"', html):
+                      if target.startswith(("http://", "https://", "#", "mailto:")):
+                          continue
+                      clean = target.split("#")[0].split("?")[0]
+                      if clean.startswith("/"):
+                          resolved = os.path.normpath(os.path.join(site_dir, clean.lstrip("/")))
+                      else:
+                          resolved = os.path.normpath(os.path.join(root, clean))
+                      if os.path.isdir(resolved):
+                          resolved = os.path.join(resolved, "index.html")
+                      if not os.path.exists(resolved):
+                          broken.append((full, attr, target, resolved))
+          if broken:
+              print("Broken internal links:", broken)
+              sys.exit(1)
+          print("Site verification passed: all required pages and internal links valid.")
+          PY

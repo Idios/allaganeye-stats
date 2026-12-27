@@ -1,0 +1,174 @@
+name: Release Publish
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    name: Build & Publish Windows Release ZIP
+    runs-on: windows-latest
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Verify version consistency across tag, workspace, package, and Tauri
+        id: version
+        shell: pwsh
+        run: |
+          $cargoToml = Get-Content -Path Cargo.toml -Raw -Encoding UTF8
+          if ($cargoToml -notmatch '(?ms)\[workspace\.package\].*?^version\s*=\s*"([^"]+)"') {
+            throw "Could not parse [workspace.package].version from Cargo.toml"
+          }
+          $cargoVer = $Matches[1]
+
+          $pkgJson = Get-Content -Path package.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $tauriConf = Get-Content -Path src-tauri/tauri.conf.json -Raw -Encoding UTF8 | ConvertFrom-Json
+
+          if ($cargoVer -ne $pkgJson.version -or $cargoVer -ne $tauriConf.version) {
+            throw "Version mismatch: Cargo.toml=$cargoVer, package.json=$($pkgJson.version), tauri.conf.json=$($tauriConf.version)"
+          }
+
+          if ("${{ github.event_name }}" -eq "push" -and "${{ github.ref }}".StartsWith("refs/tags/v")) {
+            $tag = "${{ github.ref_name }}"
+            if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') {
+              throw "Invalid release tag format: $tag (expected vX.Y.Z)"
+            }
+            $tagVer = $Matches[1]
+            if ($tagVer -ne $cargoVer) {
+              throw "Tag version mismatch: tag=$tagVer, workspace=$cargoVer"
+            }
+          }
+
+          "version=$cargoVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "Verified release version: $cargoVer"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build clean release & package Portable ZIP (debug-capture excluded)
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.version.outputs.version }}"
+          pwsh -NoProfile -File .\scripts\package-portable.ps1 -Version $ver -SkipSiteSync
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Audit release binary (ST-A03), ZIP manifest, and SHA-256 self-check
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.version.outputs.version }}"
+          $exe = Resolve-Path .\target\release\allaganeye-stats.exe
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
+          $forbidden = @('export_debug_bundle', 'allaganeye_debug_capture', "$ver-debug")
+          foreach ($tok in $forbidden) {
+            if ($ascii.Contains($tok)) {
+              throw "ST-A03 FAILED: release binary contains forbidden debug string '$tok'"
+            }
+          }
+          Write-Host "ST-A03 passed: release binary contains 0 debug-capture markers."
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $fileName = "allaganeye-stats-v$ver-win64-portable.zip"
+          $zipPath = (Resolve-Path (Join-Path "dist-release" $fileName)).Path
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $entries = [string[]]@($zip.Entries | ForEach-Object { $_.FullName })
+            [System.Array]::Sort($entries, [System.StringComparer]::Ordinal)
+          } finally {
+            $zip.Dispose()
+          }
+          $expected = @('LICENSE', 'README.txt', 'allaganeye-stats.exe')
+          if (($entries -join '|') -ne ($expected -join '|')) {
+            throw "ZIP manifest mismatch: actual=[$($entries -join ', ')] expected=[$($expected -join ', ')]"
+          }
+          Write-Host "ZIP manifest passed: $($entries -join ', ')"
+
+          $sha = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $psCmd = "if ((Get-FileHash .\$fileName -Algorithm SHA256).Hash -eq '$sha') { 'OK (一致)' } else { 'NG (不一致)' }"
+          Push-Location .\dist-release
+          try {
+            $checkResult = Invoke-Expression $psCmd
+          } finally {
+            Pop-Location
+          }
+          if ($checkResult -ne 'OK (一致)') {
+            throw "SHA-256 self-check failed: $checkResult"
+          }
+          Write-Host "SHA-256 self-check passed: $checkResult ($sha)"
+
+      - name: Prepare release notes & SHA-256 sync summary
+        id: meta
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.version.outputs.version }}"
+          $fileName = "allaganeye-stats-v$ver-win64-portable.zip"
+          $zipPath = Join-Path "dist-release" $fileName
+          $size = (Get-Item $zipPath).Length
+          $sha = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $dateJst = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTimeOffset]::UtcNow, "Tokyo Standard Time").ToString("yyyy-MM-dd")
+
+          $bt = [char]96
+          $fence = "$bt$bt$bt"
+          $psCmd = "if ((Get-FileHash .\$fileName -Algorithm SHA256).Hash -eq '$sha') { 'OK (一致)' } else { 'NG (不一致)' }"
+
+          $body = @(
+            "### ダウンロード / チェックサム確認"
+            ""
+            "- **公式サイト（同ドメインダウンロード）**: https://log.allaganeye.cc/#download"
+            "- **ファイル名**: ${bt}${fileName}${bt}"
+            "- **サイズ**: ${size} bytes"
+            "- **SHA-256**: ${bt}${sha}${bt}"
+            ""
+            "PowerShell 1 コマンド一致確認（${bt}OK (一致)${bt} と表示されれば正規ファイルです）:"
+            ""
+            "${fence}powershell"
+            $psCmd
+            $fence
+          ) -join "`n"
+          [System.IO.File]::WriteAllText("release-body.md", $body + "`n", [System.Text.UTF8Encoding]::new($false))
+
+          $summary = @(
+            "## Site Checksum Sync Command"
+            ""
+            "Run this locally after verifying the release and update ${bt}site/${bt}:"
+            ""
+            "${fence}powershell"
+            "powershell -NoProfile -File .\scripts\sync-site-release.ps1 -Version $ver -FileName $fileName -Sha256 $sha -SizeBytes $size -PublishedAt $dateJst"
+            $fence
+          ) -join "`n"
+          ($summary + "`n") | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Upload dry-run artifact (workflow_dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: allaganeye-stats-v${{ steps.version.outputs.version }}-win64-portable
+          path: dist-release/allaganeye-stats-v*-win64-portable.zip*
+          retention-days: 7
+
+      - name: Publish GitHub Release (tag push only)
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-release/allaganeye-stats-v*-win64-portable.zip
+            dist-release/allaganeye-stats-v*-win64-portable.zip.sha256
+          body_path: release-body.md
+          generate_release_notes: true

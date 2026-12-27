@@ -1,0 +1,21 @@
+[package]
+name = "allaganeye-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+allaganeye-core = { path = "../core" }
+allaganeye-storage = { path = "../storage" }
+chrono.workspace = true
+flate2.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+allaganeye-capture = { path = "../capture" }

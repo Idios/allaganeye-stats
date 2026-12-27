@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>導入・設定・更新ガイド — AllaganEye Stats</title>
+  <meta name="description" content="AllaganEye Stats の導入・展開手順、SmartScreen 警告の解除方法、FF14 画面モードとキャプチャ方式の選び方、OBS 併用、バージョンアップとアンインストール手順。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/guide/setup/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="導入・設定・更新ガイド — AllaganEye Stats">
+  <meta property="og:description" content="展開先とフォルダ構成、SmartScreen 警告の対処、FF14 画面モード設定、DXGI / WGC 切替、OBS 併用、安全なアップデート手順。">
+  <meta property="og:url" content="https://log.allaganeye.cc/guide/setup/">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="../../assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a href="../../">ホーム</a>
+        <a class="active" aria-current="page" href="./">導入・設定</a>
+        <a href="../capture/">キャプチャガイド</a>
+        <a href="../stats-and-auth/">全体比較・認証</a>
+        <a href="../../faq/">FAQ</a>
+        <a href="../../privacy/">プライバシー</a>
+        <a href="../../changelog/">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell--docs">
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label="ドキュメント目次">
+        <section class="nav-group">
+          <h2>はじめに</h2>
+          <a href="../../">ホーム・ダウンロード</a>
+          <a class="active" aria-current="page" href="./">導入・設定・更新</a>
+          <a href="../capture/">確実な全リザルト収集</a>
+        </section>
+        <section class="nav-group">
+          <h2>連携・運用</h2>
+          <a href="../stats-and-auth/">全体統計比較・認証</a>
+          <a href="../../faq/">FAQ・トラブル対処</a>
+        </section>
+        <section class="nav-group">
+          <h2>方針・履歴</h2>
+          <a href="../../privacy/">プライバシー・規約遵守</a>
+          <a href="../../changelog/">更新履歴</a>
+        </section>
+      </nav>
+
+      <div class="page-toc" id="page-toc" hidden>
+        <h2>このページ</h2>
+        <ul id="page-toc-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main" class="prose prose--doc">
+      <h1>導入・設定・更新ガイド</h1>
+      <p class="page-lead">
+        AllaganEye Stats はインストーラー不要（Portable ZIP 形式）で動作します。
+        初回導入から SmartScreen 警告への対処、OBS Studio との併用、データ引き継ぎアップデート、アンインストールまでを順番に案内します。
+      </p>
+
+      <h2 id="requirements">1. 動作環境</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>対応 OS</th><td>Windows 10 / 11（64-bit・通常のユーザー権限／管理者権限不要）</td></tr>
+            <tr><th>対象ゲーム</th><td>ファイナルファンタジーXIV 日本語クライアント（Patch 7.x）</td></tr>
+            <tr><th>FF14 画面モード</th><td><strong>仮想フルスクリーンモード</strong> または <strong>ウィンドウモード</strong>（排他フルスクリーン非対応）</td></tr>
+            <tr><th>解像度・HDR</th><td>フル HD（1080p）〜 4K・高 DPI スケーリング・Windows HDR 環境に対応</td></tr>
+            <tr><th>対応コンテンツ</th><td>フロントライン全 5 ルール（制圧戦・争奪戦・砕氷戦・終節戦・演習戦）・全 21 戦闘ジョブ</td></tr>
+            <tr><th>追加ランタイム</th><td>Windows 10 / 11 標準搭載の WebView2 ランタイムを使用（Python 等の導入は不要）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="install">2. ダウンロードと展開</h2>
+      <p>
+        本ツールは Windows レジストリや OS 資格情報ストア、<code>AppData</code> フォルダを使用しません。
+        展開したフォルダ内にすべての設定・記録データが完結するため、管理や移行が簡単です。
+      </p>
+      <ol class="step-list">
+        <li><a href="../../#download">ダウンロードページ</a>（または GitHub Releases）から最新 ZIP を取得します。</li>
+        <li>必要に応じて <a href="../../#download">SHA-256 一致確認コマンド</a> で正規ファイルか確認します。</li>
+        <li>
+          <strong><code>Program Files</code> 以外の書き込み可能な一般フォルダ</strong>（例：<code>C:\Tools\allaganeye-stats</code> やデスクトップ上の専用フォルダ）へ展開します。
+          <code>Program Files</code> 配下や OneDrive 同期フォルダは権限エラー・DB ロックの原因となるため避けてください。
+        </li>
+        <li>フォルダ内の <code>allaganeye-stats.exe</code> をダブルクリックして起動します。<strong>起動と同時に自動でリザルト画面の待機を開始</strong>します（左下のボタンで停止・再開できます）。</li>
+      </ol>
+
+      <h3>展開後・起動後のフォルダ構成</h3>
+      <pre><code>allaganeye-stats/
+├── allaganeye-stats.exe    # 本体アプリ
+├── LICENSE                 # MIT License
+├── README.txt              # クイックスタート説明書
+├── config/                 # 初回起動時に自動作成（設定・任意の認証情報）
+│   └── settings.json
+├── data/                   # 初回起動時に自動作成（個人戦績ローカルDB）
+│   └── allaganeye_stats.sqlite3
+└── screenshots/            # 設定で「自動保存」を ON にした場合のみ自動作成</code></pre>
+
+      <h2 id="smartscreen">3. Windows のセキュリティ警告（SmartScreen）が出た場合</h2>
+      <div class="callout callout-warn" data-label="SMARTSCREEN · 初回起動時">
+        <p>
+          AllaganEye Stats は個人開発の無償ツールのため商用コード署名を行っていません。そのため初回起動時に
+          「<strong>Windows によって PC が保護されました</strong>」という警告画面が表示されることがあります。
+          正規のダウンロード元（<code>log.allaganeye.cc</code> または公式 GitHub Releases）から取得し、SHA-256 が一致していることを確認したうえで、以下のいずれかで許可してください。
+        </p>
+      </div>
+
+      <h3>方法 1：展開前に ZIP のブロックを解除する（おすすめ）</h3>
+      <ol class="step-list">
+        <li>ダウンロードした <code>allaganeye-stats-v*.zip</code> を右クリックし、<strong>「プロパティ」</strong> を開きます。</li>
+        <li>「全般」タブ下部の「セキュリティ」欄にある <strong>「許可する」</strong> にチェックを入れ、<strong>「OK」</strong> を押します。</li>
+        <li>そのあと ZIP を展開すれば、起動時の警告が出ずにスムーズに開始できます。</li>
+      </ol>
+
+      <h3>方法 2：起動時の警告画面から実行する</h3>
+      <ol class="step-list">
+        <li>「Windows によって PC が保護されました」画面の <strong>「詳細情報」</strong> をクリックします。</li>
+        <li>アプリ名が <code>allaganeye-stats.exe</code> であることを確認し、<strong>「実行」</strong> をクリックします。</li>
+      </ol>
+
+      <h2 id="screen-mode">4. FF14 の画面モード設定（必須）</h2>
+      <div class="callout callout-danger" data-label="非対応モード · 必須確認">
+        <p>
+          <strong>排他フルスクリーンモードは非対応です。</strong>
+          FF14 の <code>システムコンフィグ</code> → <code>ディスプレイ設定</code> → <code>スクリーンモード設定</code> を
+          必ず <strong>「仮想フルスクリーンモード」</strong> または <strong>「ウィンドウモード」</strong> に設定してください。
+        </p>
+      </div>
+      <p>
+        排他フルスクリーンモードのまま採取を行っていると、ツール上部に
+        <strong>「FF14 がフルスクリーンモードで動作しています（非対応）」</strong> という警告バナーが表示されます。
+        Windows の仕様上、WGC へ切り替えても排他フルスクリーンは回避できません。FF14 側で仮想フルスクリーン／ウィンドウモードへ変更してゲーム画面に戻ると、警告は自動で消えます。
+      </p>
+
+      <h2 id="capture-mode">5. 画面キャプチャ方式の使い分け（DXGI / WGC）</h2>
+      <p>基本は既定の <strong>DXGI Desktop Duplication</strong> のままで問題ありません。以下の条件に当てはまる場合のみ切り替えてください。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方式</th>
+              <th>使い分け基準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DXGI Desktop Duplication（基本・推奨）</strong></td>
+              <td>低負荷で動作し、Windows HDR・4K モニター環境にも対応しています。通常はこちらのままお使いください。</td>
+            </tr>
+            <tr>
+              <td><strong>Windows.Graphics.Capture（WGC・切替用）</strong></td>
+              <td>
+                以下のいずれかに当てはまる場合のみ切り替えてください：<br>
+                ① シングルモニター＋FF14 ウィンドウモードで、Discord やブラウザ等を FF14 の上に重ねながら使う場合<br>
+                ② アプリ上部に <strong>「画面キャプチャの警告」</strong>（「DXGI でゲーム画面を読み取れていません」等）が表示された場合（ノート PC のマルチ GPU 構成や他ソフト競合など）
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        警告バナーが出た場合は、お使いのモニター表示自体は正常でも<strong>ツール側が映像を読み取れていない状態</strong>です。
+        バナー内の <strong>「WGC へ切り替えて採取を再開」</strong> ボタンを押すか、設定画面の「画面キャプチャ方式」からワンクリックで切り替えられます。
+      </p>
+
+      <h2 id="obs">6. OBS Studio 等 録画・配信ツールとの併用</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>組み合わせ</th>
+              <th>推奨度</th>
+              <th>動作・注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>本ツール <strong>DXGI（既定）</strong> ＋ OBS <strong>ゲームキャプチャ</strong></td>
+              <td><span class="badge badge-ok">最推奨</span></td>
+              <td>競合リスク最小・低負荷で最も安定します。</td>
+            </tr>
+            <tr>
+              <td>本ツール <strong>DXGI（既定）</strong> ＋ OBS <strong>ウィンドウキャプチャ</strong></td>
+              <td><span class="badge badge-ok">推奨</span></td>
+              <td>リザルト画面の上に他ウィンドウを重ねないようにしてください。</td>
+            </tr>
+            <tr>
+              <td>本ツール <strong>WGC（切替）</strong> ＋ OBS <strong>ゲームキャプチャ</strong></td>
+              <td><span class="badge">代替可</span></td>
+              <td>FF14 画面上に別ウィンドウを重ねる運用でも安定して取得できます。</td>
+            </tr>
+            <tr>
+              <td>本ツール <strong>WGC（切替）</strong> ＋ OBS <strong>画面キャプチャ</strong></td>
+              <td><span class="badge badge-warn">非推奨</span></td>
+              <td>キャプチャ同士の競合リスクがあるため、OBS 側はゲームキャプチャを推奨します。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        AllaganEye Stats は配信やスクリーンショット共有時の誤映り込みを防ぐため、アプリ画面上に自キャラクター名・ホームワールド名・Lodestone ID を一切表示しない設計です。
+      </p>
+
+      <h2 id="screenshots">7. リザルト画面のスクリーンショット保存（任意・既定 OFF）</h2>
+      <p>
+        設定画面の「リザルト画面のスクリーンショット保存」を ON にすると、試合終了時のリザルト画面（メイン 1 枚＋<code>i</code> 内訳表示時 1 枚）を
+        ツール同階層の <code>screenshots/</code> フォルダへ PNG 画像でローカル保存します。
+      </p>
+      <ul>
+        <li><strong>既定は OFF</strong> です。OFF のままでは画像を一切ディスクへ保存しません。</li>
+        <li>保存された画像は <strong>ローカル専用</strong> で、統計サイトへ送信されることはありません。</li>
+        <li>保存済みの試合は、<strong>ダッシュボード</strong> や <strong>戦績一覧</strong>、<strong>戦績詳細</strong> 画面からワンクリックで該当フォルダを開けます。</li>
+        <li>リザルト画像には他プレイヤー名が映り込むため、SNS や Bug Report へ投稿する際は必ずモザイク・ぼかし・トリミング等のご配慮をお願いします。</li>
+      </ul>
+
+      <h2 id="update">8. バージョンアップ（データ引き継ぎ）手順</h2>
+      <p>新しいバージョンが公開された際は、以下の手順でこれまでの戦績データ・設定を引き継いで安全に更新できます。</p>
+      <ol class="step-list">
+        <li>起動中の AllaganEye Stats を終了します。</li>
+        <li>念のため、既存フォルダ内の <code>data/</code>・<code>config/</code>（利用している場合は <code>screenshots/</code>）を別場所へバックアップします。</li>
+        <li>最新版 ZIP を展開し、中の <strong><code>allaganeye-stats.exe</code>・<code>LICENSE</code>・<code>README.txt</code> を既存フォルダへ上書きコピー</strong>します（既存フォルダをまるごと削除して入れ替える場合は、退避した <code>data/</code>・<code>config/</code>・<code>screenshots/</code> を戻してください）。</li>
+        <li><code>allaganeye-stats.exe</code> を起動し、ダッシュボードでこれまでの記録がそのまま表示されることを確認します。</li>
+      </ol>
+      <div class="callout callout-info" data-label="ヒント · 引き継がれるもの">
+        <p>新しい ZIP には <code>data/</code>・<code>config/</code>・<code>screenshots/</code> は含まれていません。上書きコピーしても戦績データや設定ファイルが消えることはありません。</p>
+      </div>
+
+      <h2 id="uninstall">9. アンインストール</h2>
+      <div class="card">
+        <p>
+          アプリを終了し、<strong>展開したフォルダごと削除するだけ</strong>で完全にアンインストールされます。
+          Windows のレジストリ・<code>AppData</code>・スタートアップ等にファイルや設定は残りません。
+          統計サイトと連携していた場合は、削除前に設定画面の「連携を解除する」ボタンを押すとサーバー側の認証も同時に失効できます。
+        </p>
+      </div>
+
+      <nav class="doc-pager" aria-label="ページ送り">
+        <a class="pager-link" href="../../">
+          <span class="pager-dir">← 前へ</span>
+          <span class="pager-title">ホーム・ダウンロード</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../capture/">
+          <span class="pager-dir">次へ →</span>
+          <span class="pager-title">確実な全リザルト収集ガイド</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="../../assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="../../">ホーム</a>
+      <a href="../capture/">キャプチャガイド</a>
+      <a href="../../faq/">FAQ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

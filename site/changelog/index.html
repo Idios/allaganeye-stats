@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新履歴 — AllaganEye Stats</title>
+  <meta name="description" content="AllaganEye Stats のバージョン別更新履歴・SHA-256 チェックサム・対応パッチ情報。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/changelog/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="更新履歴 — AllaganEye Stats">
+  <meta property="og:description" content="AllaganEye Stats のリリースノートとチェックサム履歴。">
+  <meta property="og:url" content="https://log.allaganeye.cc/changelog/">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="../assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a href="../">ホーム</a>
+        <a href="../guide/setup/">導入・設定</a>
+        <a href="../guide/capture/">キャプチャガイド</a>
+        <a href="../guide/stats-and-auth/">全体比較・認証</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../privacy/">プライバシー</a>
+        <a class="active" aria-current="page" href="./">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell--docs">
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label="ドキュメント目次">
+        <section class="nav-group">
+          <h2>はじめに</h2>
+          <a href="../">ホーム・ダウンロード</a>
+          <a href="../guide/setup/">導入・設定・更新</a>
+          <a href="../guide/capture/">確実な全リザルト収集</a>
+        </section>
+        <section class="nav-group">
+          <h2>連携・運用</h2>
+          <a href="../guide/stats-and-auth/">全体統計比較・認証</a>
+          <a href="../faq/">FAQ・トラブル対処</a>
+        </section>
+        <section class="nav-group">
+          <h2>方針・履歴</h2>
+          <a href="../privacy/">プライバシー・規約遵守</a>
+          <a class="active" aria-current="page" href="./">更新履歴</a>
+        </section>
+      </nav>
+
+      <div class="page-toc" id="page-toc" hidden>
+        <h2>このページ</h2>
+        <ul id="page-toc-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main" class="prose prose--doc">
+      <h1>更新履歴</h1>
+      <p class="page-lead">
+        AllaganEye Stats のバージョン別リリースノートです。最新版への更新手順は
+        <a href="../guide/setup/#update">バージョンアップ（データ引き継ぎ）手順</a>をご覧ください。
+      </p>
+
+      <section class="card">
+        <h2 id="v0-1-0">v0.1.0（2026-12-27 初回リリース）</h2>
+        <ul>
+          <li>FF14 フロントライン全 5 ルール（制圧戦・争奪戦・砕氷戦・終節戦・演習戦）のリザルト画面自動認識（Lite / Full 2 段階収集）</li>
+          <li>全 21 戦闘ジョブのアイコン自動認識・3GC スコア内訳モーダル自動検算・スクロール行飛び検知</li>
+          <li>DXGI Desktop Duplication（Windows HDR / 4K 対応）および Windows.Graphics.Capture（WGC）切替、排他フルスクリーン自動警告</li>
+          <li>Windows 画面ロック／UAC 表示時の自動一時待機・復帰処理</li>
+          <li>未認証・送信 OFF で利用可能な全体統計比較（パッチ・ルール・ジョブ別比較および差分表示）</li>
+          <li>任意参加の Lodestone 簡易認証および検算済み Full 戦績の匿名送信</li>
+          <li>任意設定（既定 OFF）によるリザルト画面スクリーンショットのローカル PNG 自動保存（<code>screenshots/</code>）とダッシュボード／一覧からの閲覧導線</li>
+          <li>一般配布ビルドからの開発用デバッグ採取機能コンパイル時除外</li>
+        </ul>
+        <p><strong>対応パッチ</strong>: FF14 Patch 7.x（日本語クライアント）</p>
+        <p><strong>SHA-256</strong>: <code id="changelog-latest-sha256">c2f82bfe1ea45c1114d4f23fc24ac4e1e0f3408f85a420a5f7a4c4ea0a46bb6f</code></p>
+        <p>
+          <a href="../#download">ダウンロードページへ戻る</a> ·
+          <a href="https://github.com/Idios/allaganeye-stats/releases/tag/v0.1.0" target="_blank" rel="noopener">GitHub Releases（v0.1.0） ↗</a>
+        </p>
+      </section>
+
+      <nav class="doc-pager" aria-label="ページ送り">
+        <a class="pager-link" href="../privacy/">
+          <span class="pager-dir">← 前へ</span>
+          <span class="pager-title">プライバシー・規約遵守方針</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../">
+          <span class="pager-dir">トップへ →</span>
+          <span class="pager-title">ホーム・ダウンロード</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="../assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="../">ホーム</a>
+      <a href="../guide/setup/">導入・設定</a>
+      <a href="../guide/capture/">キャプチャガイド</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../privacy/">プライバシー</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

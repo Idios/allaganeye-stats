@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシー・規約遵守・改ざん抑止方針 — AllaganEye Stats</title>
+  <meta name="description" content="AllaganEye Stats のプライバシー保護方針、保存・送信データの範囲一覧、非侵入・ゲーム規約配慮、改ざん抑止ポリシー、ライセンス表記。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/privacy/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="プライバシー・規約遵守・改ざん抑止方針 — AllaganEye Stats">
+  <meta property="og:description" content="他プレイヤー名・ワールド名の非保存、保存/送信データの境界、非侵入設計、改ざん抑止ポリシー。">
+  <meta property="og:url" content="https://log.allaganeye.cc/privacy/">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="../assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a href="../">ホーム</a>
+        <a href="../guide/setup/">導入・設定</a>
+        <a href="../guide/capture/">キャプチャガイド</a>
+        <a href="../guide/stats-and-auth/">全体比較・認証</a>
+        <a href="../faq/">FAQ</a>
+        <a class="active" aria-current="page" href="./">プライバシー</a>
+        <a href="../changelog/">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell--docs">
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label="ドキュメント目次">
+        <section class="nav-group">
+          <h2>はじめに</h2>
+          <a href="../">ホーム・ダウンロード</a>
+          <a href="../guide/setup/">導入・設定・更新</a>
+          <a href="../guide/capture/">確実な全リザルト収集</a>
+        </section>
+        <section class="nav-group">
+          <h2>連携・運用</h2>
+          <a href="../guide/stats-and-auth/">全体統計比較・認証</a>
+          <a href="../faq/">FAQ・トラブル対処</a>
+        </section>
+        <section class="nav-group">
+          <h2>方針・履歴</h2>
+          <a class="active" aria-current="page" href="./">プライバシー・規約遵守</a>
+          <a href="../changelog/">更新履歴</a>
+        </section>
+      </nav>
+
+      <div class="page-toc" id="page-toc" hidden>
+        <h2>このページ</h2>
+        <ul id="page-toc-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main" class="prose prose--doc">
+      <h1>プライバシー・規約遵守・改ざん抑止方針</h1>
+      <p class="page-lead">
+        AllaganEye Stats は、他のプレイヤーのプライバシー保護・FF14 利用規約への配慮・統計データの公平性を設計上の絶対条件として構築されています。
+      </p>
+
+      <h2 id="privacy">1. プライバシー保護（他プレイヤー情報の徹底非保存）</h2>
+      <div class="card">
+        <ul>
+          <li><strong>他プレイヤーのキャラクター名・ワールド名は一切保存・送信しません</strong>：スクロール中の同一行判定（オンメモリ名寄せ）のみに一時利用し、試合確定と同時にメモリ上から破棄します。ローカル DB のテーブル定義自体に他プレイヤー名の列が存在しません。</li>
+          <li><strong>自キャラ識別情報の画面非表示</strong>：配信やスクリーンショット共有時の誤映り込みを防ぐため、アプリ画面上にも自キャラクター名・ホームワールド名・Lodestone ID を表示しません。</li>
+          <li><strong>統計サイト送信データの完全匿名化</strong>：送信 ON 時に送信されるデータには、キャラクター名（自・他問わず）・ワールド名・DC 名・パーティ記号・タグ・メモ・自キャラ識別フラグは一切含まれません。</li>
+          <li><strong>スクリーンショット保存は既定 OFF（ローカル専用）</strong>：既定設定ではリザルト画像を一切ディスクへ保存しません。設定画面で「リザルト画面を画像（PNG）で自動保存する」を ON にした場合のみ、ツール同階層の <code>screenshots/</code> フォルダへローカル保存します（統計サイトへは送信しません）。</li>
+          <li><strong>リリース版からの開発用採取機能除外</strong>：開発者向けの評価フレーム自動採取機能は、一般配布リリースビルドからコンパイル時点で完全に除外されています。</li>
+        </ul>
+      </div>
+
+      <h2 id="data-scope">2. 保存・送信データの範囲一覧</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>データ種別</th>
+              <th>ローカル保存（PC 内）</th>
+              <th>統計サイト送信（任意 ON 時）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>他プレイヤーのキャラクター名・ワールド名</td>
+              <td><span class="badge badge-no">非保存（確定時破棄）</span></td>
+              <td><span class="badge badge-no">非送信</span></td>
+            </tr>
+            <tr>
+              <td>自キャラクター名・ホームワールド名</td>
+              <td>画面非表示</td>
+              <td><span class="badge badge-no">非送信</span></td>
+            </tr>
+            <tr>
+              <td>パーティ記号・自キャラ識別フラグ</td>
+              <td>ローカル戦績表示のみ</td>
+              <td><span class="badge badge-no">非送信</span></td>
+            </tr>
+            <tr>
+              <td>ローカル専用タグ・振り返りメモ</td>
+              <td><span class="badge badge-ok">保存（編集可）</span></td>
+              <td><span class="badge badge-no">非送信</span></td>
+            </tr>
+            <tr>
+              <td>リザルト画面スクリーンショット（PNG）</td>
+              <td><span class="badge">既定 OFF（ON 時のみ）</span></td>
+              <td><span class="badge badge-no">非送信</span></td>
+            </tr>
+            <tr>
+              <td>匿名化された試合スコア・各参加者数値</td>
+              <td><span class="badge badge-ok">保存</span></td>
+              <td><span class="badge badge-ok">Full 検算済のみ送信</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="non-intrusive">3. 非侵入・ゲーム規約配慮</h2>
+      <div class="card">
+        <ul>
+          <li>ゲームプロセスのオープン、メモリ読み取り、クライアントファイルの改変、通信パケット監視は一切行いません。</li>
+          <li>キーボード・マウス入力の自動送信（自動スクロールや自動ボタン押下等）は一切実装しません。</li>
+          <li>ゲームプレイ中・リザルト表示中の最前面表示（TopMost）やオーバーレイ描画を行わず、通常のデスクトップウィンドウとして動作します。</li>
+        </ul>
+      </div>
+
+      <h2 id="anti-tampering">4. 改ざん抑止とデータ信頼性</h2>
+      <div class="card">
+        <ul>
+          <li><strong>オフライン取込の不実装</strong>：録画動画やスクリーンショット画像からの戦績インポート機能は将来も含め実装しません。</li>
+          <li><strong>手動修正の不実装</strong>：読み取った数値・ジョブ・順位・内訳を手動で書き換えて保存・送信する機能は実装しません（ローカル専用のタグ・メモのみ編集可能）。</li>
+          <li><strong>自動検算不合格データの送信ブロック</strong>：3GC スコア検算不一致、スクロール行飛び、ジョブ未判定などの警告が 1 件でも付いた試合は、ローカル記録に留め統計サイトへ送信しません。</li>
+        </ul>
+      </div>
+
+      <h2 id="license">5. ライセンス・権利表記</h2>
+      <div class="card">
+        <p>
+          AllaganEye Stats は <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> のもとで公開されています。
+          ソースコードの閲覧・検証は <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub リポジトリ</a> から行えます。
+        </p>
+        <p>
+          記載されている会社名・製品名・システム名などは、各社の商標、または登録商標です。
+          FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です（© SQUARE ENIX CO., LTD. All Rights Reserved.）。
+        </p>
+      </div>
+
+      <nav class="doc-pager" aria-label="ページ送り">
+        <a class="pager-link" href="../faq/">
+          <span class="pager-dir">← 前へ</span>
+          <span class="pager-title">FAQ・トラブルシューティング</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../changelog/">
+          <span class="pager-dir">次へ →</span>
+          <span class="pager-title">更新履歴</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="../assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="../">ホーム</a>
+      <a href="../guide/setup/">導入・設定</a>
+      <a href="../guide/capture/">キャプチャガイド</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../changelog/">更新履歴</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

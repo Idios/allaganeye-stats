@@ -1,0 +1,29 @@
+[package]
+name = "allaganeye-stats"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+custom-protocol = ["tauri/custom-protocol"]
+debug-capture = ["dep:allaganeye-debug-capture"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+allaganeye-api = { path = "../crates/api" }
+allaganeye-capture = { path = "../crates/capture" }
+allaganeye-core = { path = "../crates/core" }
+allaganeye-debug-capture = { path = "../crates/debug_capture", optional = true }
+allaganeye-storage = { path = "../crates/storage" }
+chrono.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true

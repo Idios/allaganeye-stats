@@ -9,10 +9,10 @@
 | [`docs/README.md`](docs/README.md) | ドキュメント一覧・運用ルール・今後の成果物マップ |
 | [`docs/01-development-plan.md`](docs/01-development-plan.md) | v1ウォーターフォール開発計画、スコープ、フェーズゲート、バージョニング、マルチPC運用、デバッグ採取方針 |
 | [`docs/tech-notes/01-feasibility-and-design-notes.md`](docs/tech-notes/01-feasibility-and-design-notes.md) | 技術選定・キャプチャAPI比較・認識パイプライン・認証/API連携の検討記録 |
-| `docs/02-requirements.md`（Phase 1 作成予定） | 要件定義書 |
-| `docs/03-architecture.md`〜`07-distribution-and-manual-design.md`（Phase 3 作成予定） | 基本設計書群（システム構成・データモデル・API連携・UI設計・`stats.allaganeye.to` 配布/マニュアル＆確実なキャプチャガイド設計） |
-| `docs/08-system-test-spec.md`（Phase 3 作成予定） | システムテスト仕様書（基本設計と同時作成・同時保守） |
-| `docs/09-detailed-design.md`（Phase 4 作成予定） | 詳細設計書 |
+| [`docs/02-requirements.md`](docs/02-requirements.md) | 要件定義書（有効） |
+| [`docs/03-architecture.md`](docs/03-architecture.md)〜[`docs/07-distribution-and-manual-design.md`](docs/07-distribution-and-manual-design.md) | 基本設計書群（有効） |
+| [`docs/08-system-test-spec.md`](docs/08-system-test-spec.md) | システムテスト仕様書（有効・基本設計と同時保守） |
+| [`docs/09-detailed-design.md`](docs/09-detailed-design.md) | 詳細設計書（有効） |
 
 ## 2. 絶対遵守ルール（Iron Rules）
 
@@ -40,8 +40,8 @@
 
 5. **プライバシー境界とビルド分離**
    - **他プレイヤーのキャラクター名・ワールド名はローカルDBにも統計サイトにも保存しません**（収集中のオンメモリ名寄せのみに使用し、試合確定時に破棄します）。
-   - **リリースビルド**では生スクリーンショット・録画フレームのディスク保存を無効化（コンパイル時除外）します。
-   - **デバッグビルド**でのみ、開発者の実プレイ評価・不具合解析を目的としたフレーム画像・認識ログの採取（Git管理外ディレクトリ）を許容します。
+   - 開発者向けのフレーム画像・認識ログ自動採取（`debug_captures/`）は**デバッグビルド限定**とし、**リリースビルド**ではコンパイル時除外します。
+   - ユーザー向けのリザルト画面スクリーンショット保存（`screenshots/`）は**オプトイン（既定 OFF・ローカル専用）**としてリリースビルドでも提供可とし、既定状態では一切画像を保存せず、統計サイトへの送信および Git コミット対象から除外します。
    - 認証トークン・設定ファイル・実機評価画像は Git にコミットせず、ログ出力およびデバッグ採取データのエクスポートにも混入させません。
 
 6. **連携先APIの設計すり合わせ・仮契約・モック運用**

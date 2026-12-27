@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ・トラブルシューティング — AllaganEye Stats</title>
+  <meta name="description" content="AllaganEye Stats のよくある質問：規約・安全性、SmartScreen 警告、警告バナーと DXGI/WGC 切替、排他フルスクリーン、途中起動、72人未満、バージョンアップ、バグ報告方法。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/faq/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="FAQ・トラブルシューティング — AllaganEye Stats">
+  <meta property="og:description" content="安全性、警告バナーへの対処、記録仕様、バージョンアップ・データ移行、バグ報告のよくある質問。">
+  <meta property="og:url" content="https://log.allaganeye.cc/faq/">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="../assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a href="../">ホーム</a>
+        <a href="../guide/setup/">導入・設定</a>
+        <a href="../guide/capture/">キャプチャガイド</a>
+        <a href="../guide/stats-and-auth/">全体比較・認証</a>
+        <a class="active" aria-current="page" href="./">FAQ</a>
+        <a href="../privacy/">プライバシー</a>
+        <a href="../changelog/">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell--docs">
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label="ドキュメント目次">
+        <section class="nav-group">
+          <h2>はじめに</h2>
+          <a href="../">ホーム・ダウンロード</a>
+          <a href="../guide/setup/">導入・設定・更新</a>
+          <a href="../guide/capture/">確実な全リザルト収集</a>
+        </section>
+        <section class="nav-group">
+          <h2>連携・運用</h2>
+          <a href="../guide/stats-and-auth/">全体統計比較・認証</a>
+          <a class="active" aria-current="page" href="./">FAQ・トラブル対処</a>
+        </section>
+        <section class="nav-group">
+          <h2>方針・履歴</h2>
+          <a href="../privacy/">プライバシー・規約遵守</a>
+          <a href="../changelog/">更新履歴</a>
+        </section>
+      </nav>
+
+      <div class="page-toc" id="page-toc" hidden>
+        <h2>このページ</h2>
+        <ul id="page-toc-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main" class="prose prose--doc">
+      <h1>FAQ・トラブルシューティング</h1>
+      <p class="page-lead">よくある質問と症状別の対処方法をまとめています。見出しをクリックして開閉できます。</p>
+
+      <h2 id="safety">安全性・規約・初回起動</h2>
+
+      <details open id="q-tos">
+        <summary>Q. FF14 の利用規約やセキュリティ面は大丈夫ですか？</summary>
+        <p>本ツールは Windows 標準の画面キャプチャ API（DXGI / WGC）のみを用いてリザルト画面を読み取ります。ゲームプロセス・メモリへのアクセス、クライアント改変、自動入力、オーバーレイ描画、最前面化は一切実装していません。ソースコードも <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a> で公開しています。</p>
+      </details>
+
+      <details open id="q-smartscreen">
+        <summary>Q. 初回起動時に「Windows によって PC が保護されました」と表示されます</summary>
+        <p>商用コード署名なしの配布物に対する Windows SmartScreen の標準警告です。公式配布元から取得し SHA-256 が一致することを確認のうえ、ZIP のプロパティで「許可する」にチェックを入れてから展開するか、警告画面の「詳細情報」→「実行」で起動してください。詳しくは <a href="../guide/setup/#smartscreen">SmartScreen 警告への対処</a> をご覧ください。</p>
+      </details>
+
+      <h2 id="capture">画面認識・警告バナー・併用設定</h2>
+
+      <details open id="q-advisory">
+        <summary>Q. リザルト画面が検出されない／上部に警告バナーが表示されます</summary>
+        <p>アプリ上部に表示される警告メッセージに合わせて、以下の対処を行ってください。</p>
+        <ul>
+          <li><strong>「FF14 がフルスクリーンモードで動作しています（非対応）」と表示された場合</strong>：FF14 の <code>システムコンフィグ</code> → <code>ディスプレイ設定</code> → <code>スクリーンモード設定</code> で <strong>仮想フルスクリーンモード</strong> または <strong>ウィンドウモード</strong> に変更してください（FF14 画面へ戻ると警告は自動で消えます）。</li>
+          <li><strong>「画面キャプチャの警告」（「DXGI でゲーム画面を読み取れていません」等）と表示された場合</strong>：お使いのモニター表示自体は正常でも、ノート PC のマルチ GPU 構成や他ソフトとの競合などによりツール側が映像を受け取れていない状態です。警告バナー内の <strong>「WGC へ切り替えて採取を再開」</strong> ボタンを押すか、設定画面から画面キャプチャ方式を <code>Windows.Graphics.Capture (WGC)</code> へ切り替えてください。</li>
+        </ul>
+      </details>
+
+      <details id="q-lock-uac">
+        <summary>Q. 離席中に PC をロックしたり管理者確認画面（UAC）が出たら止まりますか？</summary>
+        <p>いいえ。画面ロック中や UAC 表示中はツール側で一時待機状態となりエラー扱いにはなりません。デスクトップへ復帰すると自動的に採取待機へ戻ります。</p>
+      </details>
+
+      <details id="q-obs">
+        <summary>Q. OBS Studio などの録画・配信ツールと同時に使えますか？</summary>
+        <p>はい。本ツール <strong>DXGI（既定）</strong> と OBS の <strong>ゲームキャプチャ</strong>（またはウィンドウキャプチャ）の組み合わせを推奨しています。詳細は <a href="../guide/setup/#obs">OBS Studio との併用表</a> をご確認ください。</p>
+      </details>
+
+      <details id="q-hdr-4k">
+        <summary>Q. 4K モニターや Windows HDR 環境でも動きますか？</summary>
+        <p>はい、4K・高 DPI スケーリング・Windows HDR 環境に対応しています。万一 HDR 環境で認識が安定しない場合は、リザルトの背景透過度を下げてお試しください。</p>
+      </details>
+
+      <h2 id="recording">記録仕様・オフライン動作</h2>
+
+      <details id="q-midmatch">
+        <summary>Q. 試合の途中から起動しても記録できますか？</summary>
+        <p>はい。リザルト画面が表示される前にツールが起動していれば、試合時間（リザルト右上の経過時間）も含めて Lite / Full どちらも正常に記録できます。</p>
+      </details>
+
+      <details id="q-under72-draw">
+        <summary>Q. 途中退出者が出て 72 人未満になった試合や、同点（DRAW）試合は記録できますか？</summary>
+        <p>はい。72 人未満の試合でもスクロール先頭〜末尾の連続性と 3GC 内訳検算が通過すれば Full（検算済）として記録されます。同率 1 位などの DRAW 試合にも対応しています。</p>
+      </details>
+
+      <details id="q-offline">
+        <summary>Q. オフライン環境でも使えますか？</summary>
+        <p>はい。リザルト採取・個人戦績の保存・タグ/メモ管理はオフライン環境でも動作します。全体統計比較も前回取得した公開統計データを表示できます。</p>
+      </details>
+
+      <details id="q-no-manual-edit">
+        <summary>Q. 誤読した数値を手動で直して送信したり、録画動画から読み込んだりできますか？</summary>
+        <p>統計データの信頼性担保（改ざん抑止）のため、OCR 読み取り結果の手動修正機能やスクリーンショット・動画からの取り込み機能は設けていません。検算に失敗した試合は「警告付きローカル記録」としてローカルのみに保存されます。</p>
+      </details>
+
+      <h2 id="data">更新・データ管理・バグ報告</h2>
+
+      <details id="q-client-update">
+        <summary>Q. 「クライアントの更新が必要です」と表示されました</summary>
+        <p>統計サイト側の更新により新バージョンが必要になった状態です。<a href="../#download">ダウンロードページ</a> から最新版の AllaganEye Stats を取得し、<a href="../guide/setup/#update">バージョンアップ手順</a> に沿って差し替えてください。</p>
+      </details>
+
+      <details id="q-data-location">
+        <summary>Q. 記録した戦績データはどこに保存されますか？</summary>
+        <p>実行ファイル（<code>allaganeye-stats.exe</code>）と同じフォルダ内の <code>data/allaganeye_stats.sqlite3</code> に保存されます。設定は <code>config/</code>、任意保存したスクリーンショットは <code>screenshots/</code> に保存されます。アンインストールしたい場合はフォルダごと削除するだけで完了します。</p>
+      </details>
+
+      <details id="q-bug-report">
+        <summary>Q. 不具合を見つけた場合はどこに報告すればよいですか？</summary>
+        <p>
+          <a href="https://github.com/Idios/allaganeye-stats/issues" target="_blank" rel="noopener">GitHub Issues</a>
+          へ、以下を添えてご報告ください。
+        </p>
+        <ul>
+          <li>アプリバージョン（例：<code>v0.1.0</code>）と Windows バージョン</li>
+          <li>画面解像度・HDR 有無・キャプチャ方式（DXGI / WGC）</li>
+          <li>発生したルール名・警告コード（例：<code>SCROLL_GAP_DETECTED</code>）</li>
+          <li>再現手順やスクリーンショット（<strong>公開 Issue に画像を添付する際は、他プレイヤーのキャラクター名・ワールド名を必ずぼかし・トリミングしてください</strong>）</li>
+        </ul>
+      </details>
+
+      <nav class="doc-pager" aria-label="ページ送り">
+        <a class="pager-link" href="../guide/stats-and-auth/">
+          <span class="pager-dir">← 前へ</span>
+          <span class="pager-title">全体統計比較・Lodestone 認証</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../privacy/">
+          <span class="pager-dir">次へ →</span>
+          <span class="pager-title">プライバシー・規約遵守方針</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="../assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="../">ホーム</a>
+      <a href="../guide/setup/">導入・設定</a>
+      <a href="../guide/capture/">キャプチャガイド</a>
+      <a href="../privacy/">プライバシー</a>
+      <a href="../changelog/">更新履歴</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

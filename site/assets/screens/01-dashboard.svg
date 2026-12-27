@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="アプリ画面イメージ：ダッシュボード（サンプル数値）">
+  <rect width="800" height="500" rx="6" fill="#0f1420"/>
+  <!-- Titlebar -->
+  <rect width="800" height="28" rx="6" fill="#05070b"/>
+  <rect y="18" width="800" height="10" fill="#05070b"/>
+  <circle cx="18" cy="14" r="5" fill="#c8a35c"/>
+  <text x="30" y="18" font-family="sans-serif" font-size="11" fill="#d8cfbb">AllaganEye Stats</text>
+  <text x="780" y="18" font-family="sans-serif" font-size="11" fill="#9a9280" text-anchor="end">—  □  ×</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="28" width="184" height="472" fill="#131926"/>
+  <line x1="184" y1="28" x2="184" y2="500" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="16" y="60" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#e8c47a">AllaganEye Stats</text>
+  <text x="16" y="77" font-family="monospace" font-size="10.5" fill="#9a9280">v0.1.0</text>
+
+  <rect x="12" y="96" width="160" height="32" rx="5" fill="#1f283a" stroke="#c8a35c" stroke-opacity="0.35"/>
+  <text x="26" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f0e8d4">ダッシュボード</text>
+  <text x="26" y="152" font-family="sans-serif" font-size="12" fill="#9a9280">戦績一覧</text>
+  <text x="26" y="184" font-family="sans-serif" font-size="12" fill="#9a9280">統計・全体比較</text>
+  <text x="26" y="216" font-family="sans-serif" font-size="12" fill="#9a9280">設定・統計サイト連携</text>
+
+  <!-- Sidebar Monitor Box -->
+  <rect x="12" y="392" width="160" height="94" rx="6" fill="#1a2232" stroke="#c8a35c" stroke-opacity="0.22"/>
+  <text x="22" y="414" font-family="sans-serif" font-size="10.5" fill="#9a9280">状態: <tspan fill="#8ce0b7" font-weight="bold">リザルト待機中</tspan></text>
+  <rect x="22" y="428" width="140" height="44" rx="5" fill="#c8a35c"/>
+  <text x="92" y="447" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0a0e14" text-anchor="middle">フロントラインの</text>
+  <text x="92" y="463" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0a0e14" text-anchor="middle">リザルト画面の採取を停止</text>
+
+  <!-- Topbar -->
+  <rect x="185" y="28" width="615" height="42" fill="#111724"/>
+  <line x1="185" y1="70" x2="800" y2="70" stroke="#c8a35c" stroke-opacity="0.18"/>
+  <rect x="204" y="39" width="122" height="21" rx="10" fill="#1f283a" stroke="#c8a35c" stroke-opacity="0.25"/>
+  <text x="265" y="53" font-family="sans-serif" font-size="10.5" fill="#d8cfbb" text-anchor="middle">現行パッチ: 7.x</text>
+  <rect x="336" y="39" width="144" height="21" rx="10" fill="#1f283a" stroke="#c8a35c" stroke-opacity="0.25"/>
+  <text x="408" y="53" font-family="sans-serif" font-size="10.5" fill="#d8cfbb" text-anchor="middle">未連携（ローカル利用）</text>
+
+  <!-- Main Content -->
+  <text x="204" y="102" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f0e8d4">ダッシュボード</text>
+
+  <!-- 4 KPI Cards -->
+  <rect x="204" y="116" width="136" height="68" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="218" y="138" font-family="sans-serif" font-size="10.5" fill="#9a9280">記録試合数</text>
+  <text x="218" y="168" font-family="monospace" font-size="22" font-weight="bold" fill="#e8c47a">48</text>
+
+  <rect x="350" y="116" width="136" height="68" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="364" y="138" font-family="sans-serif" font-size="10.5" fill="#9a9280">勝率（1位）</text>
+  <text x="364" y="168" font-family="monospace" font-size="22" font-weight="bold" fill="#8ce0b7">39.6%</text>
+
+  <rect x="496" y="116" width="136" height="68" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="510" y="138" font-family="sans-serif" font-size="10.5" fill="#9a9280">平均 K / D / A</text>
+  <text x="510" y="166" font-family="monospace" font-size="16" font-weight="bold" fill="#f0e8d4">5.4/1.8/21.2</text>
+
+  <rect x="642" y="116" width="138" height="68" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="656" y="138" font-family="sans-serif" font-size="10.5" fill="#9a9280">平均与ダメージ</text>
+  <text x="656" y="166" font-family="monospace" font-size="18" font-weight="bold" fill="#7ee0f0">1,124,500</text>
+
+  <!-- Recent matches card -->
+  <rect x="204" y="202" width="576" height="278" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="222" y="228" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e8c47a">直近の戦績</text>
+  <text x="762" y="228" font-family="sans-serif" font-size="10" fill="#8a7040" text-anchor="end">※サンプル表示値</text>
+
+  <!-- Header -->
+  <line x1="220" y1="242" x2="764" y2="242" stroke="#c8a35c" stroke-opacity="0.22"/>
+  <text x="224" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">日時</text>
+  <text x="330" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">ルール</text>
+  <text x="414" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">順位</text>
+  <text x="462" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">ジョブ</text>
+  <text x="524" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">K/D/A</text>
+  <text x="606" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">収集状態</text>
+  <text x="716" y="259" font-family="sans-serif" font-size="10.5" fill="#9a9280">画像</text>
+  <line x1="220" y1="268" x2="764" y2="268" stroke="#c8a35c" stroke-opacity="0.16"/>
+
+  <!-- Row 1 -->
+  <text x="224" y="294" font-family="monospace" font-size="10.5" fill="#d8cfbb">2026/12/27 21:18</text>
+  <text x="330" y="294" font-family="sans-serif" font-size="10.5" fill="#f0e8d4">終節戦</text>
+  <text x="414" y="294" font-family="sans-serif" font-size="10.5" fill="#e8c47a" font-weight="bold">1位</text>
+  <text x="462" y="294" font-family="monospace" font-size="10.5" fill="#d8cfbb">MNK</text>
+  <text x="524" y="294" font-family="monospace" font-size="10.5" fill="#d8cfbb">7/1/24</text>
+  <rect x="604" y="280" width="84" height="20" rx="4" fill="#58b88a" fill-opacity="0.18" stroke="#58b88a" stroke-opacity="0.5"/>
+  <text x="646" y="294" font-family="sans-serif" font-size="10" fill="#8ce0b7" text-anchor="middle">Full 検算済</text>
+  <rect x="708" y="280" width="44" height="20" rx="4" fill="#232c3b" stroke="#c8a35c" stroke-opacity="0.35"/>
+  <text x="730" y="294" font-family="sans-serif" font-size="10" fill="#e8c47a" text-anchor="middle">開く</text>
+  <line x1="220" y1="308" x2="764" y2="308" stroke="#c8a35c" stroke-opacity="0.1"/>
+
+  <!-- Row 2 -->
+  <text x="224" y="334" font-family="monospace" font-size="10.5" fill="#d8cfbb">2026/12/27 20:52</text>
+  <text x="330" y="334" font-family="sans-serif" font-size="10.5" fill="#f0e8d4">砕氷戦</text>
+  <text x="414" y="334" font-family="sans-serif" font-size="10.5" fill="#d8cfbb">2位</text>
+  <text x="462" y="334" font-family="monospace" font-size="10.5" fill="#d8cfbb">DRK</text>
+  <text x="524" y="334" font-family="monospace" font-size="10.5" fill="#d8cfbb">4/2/29</text>
+  <rect x="604" y="320" width="84" height="20" rx="4" fill="#58b88a" fill-opacity="0.18" stroke="#58b88a" stroke-opacity="0.5"/>
+  <text x="646" y="334" font-family="sans-serif" font-size="10" fill="#8ce0b7" text-anchor="middle">Full 検算済</text>
+  <rect x="708" y="320" width="44" height="20" rx="4" fill="#232c3b" stroke="#c8a35c" stroke-opacity="0.35"/>
+  <text x="730" y="334" font-family="sans-serif" font-size="10" fill="#e8c47a" text-anchor="middle">開く</text>
+  <line x1="220" y1="348" x2="764" y2="348" stroke="#c8a35c" stroke-opacity="0.1"/>
+
+  <!-- Row 3 -->
+  <text x="224" y="374" font-family="monospace" font-size="10.5" fill="#d8cfbb">2026/12/26 23:10</text>
+  <text x="330" y="374" font-family="sans-serif" font-size="10.5" fill="#f0e8d4">争奪戦</text>
+  <text x="414" y="374" font-family="sans-serif" font-size="10.5" fill="#e8c47a" font-weight="bold">1位</text>
+  <text x="462" y="374" font-family="monospace" font-size="10.5" fill="#d8cfbb">AST</text>
+  <text x="524" y="374" font-family="monospace" font-size="10.5" fill="#d8cfbb">2/1/26</text>
+  <rect x="604" y="360" width="84" height="20" rx="4" fill="#232c3b" stroke="#8a7040" stroke-opacity="0.6"/>
+  <text x="646" y="374" font-family="sans-serif" font-size="10" fill="#d8cfbb" text-anchor="middle">Lite ローカル</text>
+  <text x="730" y="374" font-family="sans-serif" font-size="10" fill="#9a9280" text-anchor="middle">-</text>
+  <line x1="220" y1="388" x2="764" y2="388" stroke="#c8a35c" stroke-opacity="0.1"/>
+
+  <!-- Row 4 -->
+  <text x="224" y="414" font-family="monospace" font-size="10.5" fill="#d8cfbb">2026/12/26 22:41</text>
+  <text x="330" y="414" font-family="sans-serif" font-size="10.5" fill="#f0e8d4">制圧戦</text>
+  <text x="414" y="414" font-family="sans-serif" font-size="10.5" fill="#d8cfbb">3位</text>
+  <text x="462" y="414" font-family="monospace" font-size="10.5" fill="#d8cfbb">VPR</text>
+  <text x="524" y="414" font-family="monospace" font-size="10.5" fill="#d8cfbb">6/3/17</text>
+  <rect x="604" y="400" width="84" height="20" rx="4" fill="#e5a94c" fill-opacity="0.16" stroke="#e5a94c" stroke-opacity="0.5"/>
+  <text x="646" y="414" font-family="sans-serif" font-size="10" fill="#f4ca7d" text-anchor="middle">警告ローカル</text>
+  <text x="730" y="414" font-family="sans-serif" font-size="10" fill="#9a9280" text-anchor="middle">-</text>
+  <line x1="220" y1="428" x2="764" y2="428" stroke="#c8a35c" stroke-opacity="0.1"/>
+
+  <!-- Row 5 -->
+  <text x="224" y="454" font-family="monospace" font-size="10.5" fill="#d8cfbb">2026/12/25 22:05</text>
+  <text x="330" y="454" font-family="sans-serif" font-size="10.5" fill="#f0e8d4">演習戦</text>
+  <text x="414" y="454" font-family="sans-serif" font-size="10.5" fill="#d8cfbb">2位</text>
+  <text x="462" y="454" font-family="monospace" font-size="10.5" fill="#d8cfbb">DNC</text>
+  <text x="524" y="454" font-family="monospace" font-size="10.5" fill="#d8cfbb">5/2/22</text>
+  <rect x="604" y="440" width="84" height="20" rx="4" fill="#58b88a" fill-opacity="0.18" stroke="#58b88a" stroke-opacity="0.5"/>
+  <text x="646" y="454" font-family="sans-serif" font-size="10" fill="#8ce0b7" text-anchor="middle">Full 検算済</text>
+  <rect x="708" y="440" width="44" height="20" rx="4" fill="#232c3b" stroke="#c8a35c" stroke-opacity="0.35"/>
+  <text x="730" y="454" font-family="sans-serif" font-size="10" fill="#e8c47a" text-anchor="middle">開く</text>
+</svg>

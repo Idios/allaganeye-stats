@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="アプリ画面イメージ：戦績詳細（匿名化済み参加者データ・サンプル数値）">
+  <rect width="800" height="500" rx="6" fill="#0f1420"/>
+  <!-- Titlebar -->
+  <rect width="800" height="28" rx="6" fill="#05070b"/>
+  <rect y="18" width="800" height="10" fill="#05070b"/>
+  <circle cx="18" cy="14" r="5" fill="#c8a35c"/>
+  <text x="30" y="18" font-family="sans-serif" font-size="11" fill="#d8cfbb">AllaganEye Stats</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="28" width="184" height="472" fill="#131926"/>
+  <line x1="184" y1="28" x2="184" y2="500" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="16" y="60" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#e8c47a">AllaganEye Stats</text>
+  <text x="16" y="77" font-family="monospace" font-size="10.5" fill="#9a9280">v0.1.0</text>
+  <text x="26" y="116" font-family="sans-serif" font-size="12" fill="#9a9280">ダッシュボード</text>
+  <rect x="12" y="132" width="160" height="32" rx="5" fill="#1f283a" stroke="#c8a35c" stroke-opacity="0.35"/>
+  <text x="26" y="152" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f0e8d4">戦績一覧</text>
+  <text x="26" y="184" font-family="sans-serif" font-size="12" fill="#9a9280">統計・全体比較</text>
+  <text x="26" y="216" font-family="sans-serif" font-size="12" fill="#9a9280">設定・統計サイト連携</text>
+
+  <!-- Main -->
+  <text x="206" y="58" font-family="sans-serif" font-size="11" fill="#7ee0f0">← 一覧へ戻る</text>
+  <text x="206" y="84" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f0e8d4">オンサル・ハカイル（終節戦） — 1位（黒渦団）</text>
+  <text x="206" y="104" font-family="sans-serif" font-size="10.5" fill="#9a9280">記録日時: 2026/12/27 21:18 / 収集モード: FULL / 試合時間: 14:28 / 検算済</text>
+
+  <!-- 3 GC cards -->
+  <rect x="206" y="118" width="184" height="74" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <rect x="206" y="118" width="184" height="4" rx="2" fill="#d94646"/>
+  <text x="218" y="139" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#f0e8d4">黒渦団 (1位)</text>
+  <text x="218" y="164" font-family="monospace" font-size="17" font-weight="bold" fill="#e8c47a">1400 / 1400</text>
+  <text x="218" y="182" font-family="sans-serif" font-size="9.5" fill="#9a9280">占拠+720 撃破+480 目標+340 損失-140</text>
+
+  <rect x="401" y="118" width="184" height="74" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <rect x="401" y="118" width="184" height="4" rx="2" fill="#e8c47a"/>
+  <text x="413" y="139" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#f0e8d4">双蛇党 (2位)</text>
+  <text x="413" y="164" font-family="monospace" font-size="17" font-weight="bold" fill="#f0e8d4">1210 / 1400</text>
+  <text x="413" y="182" font-family="sans-serif" font-size="9.5" fill="#9a9280">占拠+640 撃破+410 目標+310 損失-150</text>
+
+  <rect x="596" y="118" width="184" height="74" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <rect x="596" y="118" width="184" height="4" rx="2" fill="#4ac3d9"/>
+  <text x="608" y="139" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#f0e8d4">不滅隊 (3位)</text>
+  <text x="608" y="164" font-family="monospace" font-size="17" font-weight="bold" fill="#f0e8d4">1035 / 1400</text>
+  <text x="608" y="182" font-family="sans-serif" font-size="9.5" fill="#9a9280">占拠+560 撃破+345 目標+290 損失-160</text>
+
+  <!-- Anonymized participant table -->
+  <rect x="206" y="206" width="574" height="202" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="222" y="230" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#e8c47a">参加者戦績（72名・他プレイヤー名は一切保存されません）</text>
+
+  <line x1="220" y1="242" x2="766" y2="242" stroke="#c8a35c" stroke-opacity="0.22"/>
+  <text x="226" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">#</text>
+  <text x="278" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">GC</text>
+  <text x="348" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">ジョブ</text>
+  <text x="414" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">K/D/A</text>
+  <text x="498" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">与ダメージ</text>
+  <text x="598" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">総被ダメ</text>
+  <text x="692" y="259" font-family="sans-serif" font-size="10.2" fill="#9a9280">総与ヒール</text>
+
+  <!-- Self highlight row -->
+  <rect x="218" y="268" width="550" height="28" rx="3" fill="#c8a35c" fill-opacity="0.16"/>
+  <text x="226" y="286" font-family="monospace" font-size="10.5" font-weight="bold" fill="#e8c47a">YOU</text>
+  <text x="278" y="286" font-family="sans-serif" font-size="10.5" fill="#f0e8d4">黒渦団</text>
+  <text x="348" y="286" font-family="monospace" font-size="10.5" fill="#f0e8d4">MNK</text>
+  <text x="414" y="286" font-family="monospace" font-size="10.5" fill="#f0e8d4">7/1/24</text>
+  <text x="498" y="286" font-family="monospace" font-size="10.5" fill="#f0e8d4">1,340,200</text>
+  <text x="598" y="286" font-family="monospace" font-size="10.5" fill="#f0e8d4">612,400</text>
+  <text x="692" y="286" font-family="monospace" font-size="10.5" fill="#f0e8d4">428,900</text>
+
+  <text x="226" y="316" font-family="monospace" font-size="10.5" fill="#9a9280">#2</text>
+  <text x="278" y="316" font-family="sans-serif" font-size="10.5" fill="#d8cfbb">黒渦団</text>
+  <text x="348" y="316" font-family="monospace" font-size="10.5" fill="#d8cfbb">DRK</text>
+  <text x="414" y="316" font-family="monospace" font-size="10.5" fill="#d8cfbb">5/2/31</text>
+  <text x="498" y="316" font-family="monospace" font-size="10.5" fill="#d8cfbb">1,120,800</text>
+  <text x="598" y="316" font-family="monospace" font-size="10.5" fill="#d8cfbb">1,480,300</text>
+  <text x="692" y="316" font-family="monospace" font-size="10.5" fill="#d8cfbb">510,200</text>
+  <line x1="220" y1="328" x2="766" y2="328" stroke="#c8a35c" stroke-opacity="0.1"/>
+
+  <text x="226" y="349" font-family="monospace" font-size="10.5" fill="#9a9280">#3</text>
+  <text x="278" y="349" font-family="sans-serif" font-size="10.5" fill="#d8cfbb">双蛇党</text>
+  <text x="348" y="349" font-family="monospace" font-size="10.5" fill="#d8cfbb">AST</text>
+  <text x="414" y="349" font-family="monospace" font-size="10.5" fill="#d8cfbb">1/1/28</text>
+  <text x="498" y="349" font-family="monospace" font-size="10.5" fill="#d8cfbb">485,600</text>
+  <text x="598" y="349" font-family="monospace" font-size="10.5" fill="#d8cfbb">740,100</text>
+  <text x="692" y="349" font-family="monospace" font-size="10.5" fill="#d8cfbb">1,290,400</text>
+  <line x1="220" y1="361" x2="766" y2="361" stroke="#c8a35c" stroke-opacity="0.1"/>
+
+  <text x="226" y="382" font-family="monospace" font-size="10.5" fill="#9a9280">#4</text>
+  <text x="278" y="382" font-family="sans-serif" font-size="10.5" fill="#d8cfbb">不滅隊</text>
+  <text x="348" y="382" font-family="monospace" font-size="10.5" fill="#d8cfbb">SMN</text>
+  <text x="414" y="382" font-family="monospace" font-size="10.5" fill="#d8cfbb">4/2/19</text>
+  <text x="498" y="382" font-family="monospace" font-size="10.5" fill="#d8cfbb">1,045,900</text>
+  <text x="598" y="382" font-family="monospace" font-size="10.5" fill="#d8cfbb">590,200</text>
+  <text x="692" y="382" font-family="monospace" font-size="10.5" fill="#d8cfbb">215,800</text>
+
+  <!-- Local Memo Box -->
+  <rect x="206" y="420" width="574" height="62" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="222" y="442" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#e8c47a">ローカル専用タグ・メモ（統計サイトへは送信されません）</text>
+  <rect x="222" y="450" width="430" height="22" rx="4" fill="#0a0e14" stroke="#c8a35c" stroke-opacity="0.25"/>
+  <text x="232" y="465" font-family="sans-serif" font-size="10" fill="#9a9280">タグ例: 固定PT, 終盤逆転 ／ 振り返りメモ...</text>
+  <rect x="664" y="450" width="96" height="22" rx="4" fill="#232c3b" stroke="#c8a35c" stroke-opacity="0.4"/>
+  <text x="712" y="465" font-family="sans-serif" font-size="10" fill="#e8c47a" text-anchor="middle">画像フォルダを開く</text>
+</svg>

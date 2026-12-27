@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>確実な全リザルト収集ガイド — AllaganEye Stats</title>
+  <meta name="description" content="AllaganEye Stats で確実に検算済みの全リザルト（Full）を記録する 5 ステップ手順、スクロール速度のコツ、対応全 5 ルール、警告コード別の回避策。">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="canonical" href="https://log.allaganeye.cc/guide/capture/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AllaganEye Stats">
+  <meta property="og:title" content="確実な全リザルト収集ガイド — AllaganEye Stats">
+  <meta property="og:description" content="Lite / Full 収集の違い、5 ステップ手順、推奨スクロール速度、警告コードと次回回避策。">
+  <meta property="og:url" content="https://log.allaganeye.cc/guide/capture/">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="ALLAGAN EYE STATS ホーム">
+        <img class="brand-sigil" src="../../assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ALLAGAN&nbsp;EYE&nbsp;STATS</span>
+          <span class="brand-sub">戦績記録</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="サイトナビゲーション">
+        <a href="../../">ホーム</a>
+        <a href="../setup/">導入・設定</a>
+        <a class="active" aria-current="page" href="./">キャプチャガイド</a>
+        <a href="../stats-and-auth/">全体比較・認証</a>
+        <a href="../../faq/">FAQ</a>
+        <a href="../../privacy/">プライバシー</a>
+        <a href="../../changelog/">更新履歴</a>
+        <a class="external" href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell--docs">
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label="ドキュメント目次">
+        <section class="nav-group">
+          <h2>はじめに</h2>
+          <a href="../../">ホーム・ダウンロード</a>
+          <a href="../setup/">導入・設定・更新</a>
+          <a class="active" aria-current="page" href="./">確実な全リザルト収集</a>
+        </section>
+        <section class="nav-group">
+          <h2>連携・運用</h2>
+          <a href="../stats-and-auth/">全体統計比較・認証</a>
+          <a href="../../faq/">FAQ・トラブル対処</a>
+        </section>
+        <section class="nav-group">
+          <h2>方針・履歴</h2>
+          <a href="../../privacy/">プライバシー・規約遵守</a>
+          <a href="../../changelog/">更新履歴</a>
+        </section>
+      </nav>
+
+      <div class="page-toc" id="page-toc" hidden>
+        <h2>このページ</h2>
+        <ul id="page-toc-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main" class="prose prose--doc">
+      <h1>確実な全リザルト収集ガイド</h1>
+      <p class="page-lead">
+        AllaganEye Stats はゲームへの自動操作や手動修正を一切行わない設計です。
+        以下のシンプルな手順でリザルト画面を確認するだけで、確実に検算済みの完全データ（Full）を記録できます。
+      </p>
+
+      <h2 id="lite-vs-full">1. Lite 収集と Full 収集の違い</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>必要な操作</th>
+              <th>保存されるデータ</th>
+              <th>統計サイト送信</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lite 収集</strong></td>
+              <td>なし（リザルト画面を 1〜2 秒表示するだけ）</td>
+              <td>自キャラ戦績（先頭固定行）、3GC スコア・順位、ルール、試合時間</td>
+              <td>対象外（ローカル記録のみ）</td>
+            </tr>
+            <tr>
+              <td><strong>Full 収集</strong></td>
+              <td>① <code>i</code> ボタンでチーム戦績内訳を 1〜2 秒表示 ＋ ② 一覧を先頭〜末尾までゆっくりスクロール</td>
+              <td>全参加者戦績（匿名化保存）、3GC スコア詳細内訳、検算済み完全記録</td>
+              <td><strong>検算合格時のみ送信対象</strong>（送信 ON・認証済み時）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="diagram">
+        <img src="../../assets/diagrams/collection-flow.svg" width="860" height="310" alt="Lite・Full・警告付きローカル記録のフロー図">
+        <figcaption>図1：Lite 収集・Full 収集・警告付きローカル記録の判定フロー</figcaption>
+      </figure>
+
+      <h2 id="result-areas">2. リザルト画面の注目ポイント</h2>
+      <figure class="diagram">
+        <img src="../../assets/diagrams/result-areas.svg" width="860" height="510" alt="リザルト画面の注目エリア図">
+        <figcaption>図2：リザルト画面上の確認エリア（①「i」ボタン、② スクロールバー、③ ネームプレート設定依存チェック）</figcaption>
+      </figure>
+
+      <h2 id="five-steps">3. 確実に Full 収集を完了する 5 ステップ</h2>
+      <ol class="step-list">
+        <li>
+          <strong>事前ゲーム設定チェック（初回のみ）</strong><br>
+          FF14 の <code>システムコンフィグ</code> → <code>ディスプレイ設定</code> → <code>スクリーンモード設定</code> を
+          <strong>仮想フルスクリーンモード</strong> または <strong>ウィンドウモード</strong> にしてください（排他フルスクリーンは非対応）。<br>
+          また、リザルト下部の <code>キャラクター名の表示をネームプレート設定に依存させる</code> は、イニシャル短縮による同ワールド重複を防ぐため
+          <strong>チェックを外してフルネーム表示</strong> にすることを推奨します（他プレイヤー名は保存されず、試合確定時に即破棄されます）。
+        </li>
+        <li>
+          <strong>リザルト表示直後は 1〜2 秒待つ</strong><br>
+          試合終了直後は <code>LIGHT PARTY</code> や <code>SERIES LEVEL UP!</code> などの大型テロップが一時的に重なることがあります。
+          テロップが消えて落ち着くまで 1〜2 秒待ちます（この時点で Lite 収集は自動完了します）。
+        </li>
+        <li>
+          <strong><code>i</code> ボタンで「内訳項目」を開いて 1〜2 秒保持する</strong><br>
+          右上の <code>経過時間</code> 横にある <code>i</code> ボタンを押し、3 陣営のチーム戦績内訳モーダルを約 1〜2 秒表示したあと閉じます
+          （先にスクロールしてから開いても順序は問いません）。
+        </li>
+        <li>
+          <strong>一覧を先頭（0%）から末尾（100%）まで半ページずつゆっくりスクロールする</strong><br>
+          フィルタタブは既定の <code>すべて</code> のまま、マウスホイールまたはスクロールバーで
+          <strong>1 回につき半ページ（5〜7 行程度）ずつ、各位置で 0.3〜0.5 秒止めながら</strong> 最下部まで進めます。
+          一気に最下部へドラッグすると間の行が観測できず「行飛び」と判定されます。
+        </li>
+        <li>
+          <strong>最下部で 0.5 秒待ってから退出する</strong><br>
+          末尾（100%）に到達して 0.5 秒ほど待ってから <code>退出する</code> を押してください。
+          サブモニターにツールを置いている場合は、ステータス表示を確認してから退出できます（ゲーム前面へ割り込むことはありません）。
+        </li>
+      </ol>
+
+      <figure class="diagram">
+        <img src="../../assets/diagrams/scroll-overlap.svg" width="860" height="350" alt="推奨スクロール重複イメージ図">
+        <figcaption>図3：OK（重複行を残して送る）と NG（一気飛ばしで行飛び発生）の違い</figcaption>
+      </figure>
+
+      <h2 id="rules">4. 対応ルール・ジョブ</h2>
+      <p>フロントライン全 5 ルールと全 21 戦闘ジョブを自動判定します。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ルール名</th>
+              <th>上限スコア</th>
+              <th>ルール固有の集計項目</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>外縁遺跡群（制圧戦）</td><td>2,400</td><td>占拠数</td></tr>
+            <tr><td>シールロック（争奪戦）</td><td>700</td><td>占拠数</td></tr>
+            <tr><td>フィールド・オブ・グローリー（砕氷戦）</td><td>1,600</td><td>オブジェクト与ダメージ（対人与ダメージとは別記録）</td></tr>
+            <tr><td>オンサル・ハカイル（終節戦）</td><td>1,400</td><td>標準項目</td></tr>
+            <tr><td>ウォーコー・チーテ（演習戦）</td><td>1,400</td><td>保持時間</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-info" data-label="対応ジョブ · 21 JOBS">
+        <p>
+          PLD / WAR / DRK / GNB / WHM / SCH / AST / SGE / MNK / DRG / NIN / SAM / RPR / VPR / BRD / MCH / DNC / BLM / SMN / RDM / PCT
+        </p>
+      </div>
+
+      <h2 id="tips">5. 認識精度を安定させるコツ</h2>
+      <ul>
+        <li><strong>リザルトウィンドウの配置</strong>：画面端に見切れない位置へ置き、チャット欄・HUD・配信枠などが表や <code>経過時間</code>・<code>i</code> ボタンに常時重ならないようにしてください。</li>
+        <li><strong>ソート順とフィルタタブ</strong>：ソート順を途中で変えず、既定の <code>すべて</code> タブのまま先頭→末尾へ一筆書きでスクロールするのが最も安定します（3GC 個別タブで操作する場合は、3 つの陣営タブすべてで先頭〜末尾までスクロールしてください）。</li>
+        <li><strong>ウィンドウ透過度</strong>：極端に高い透過度で背後の戦闘エフェクトが強く透ける場合は、内訳モーダル表示時に背景が落ち着いた状態で 1〜2 秒保持してください。</li>
+        <li><strong>画面ロック・UAC 時の動作</strong>：Windows の画面ロック中や UAC 確認画面表示中は一時的に待機状態となり、ロック解除後に自動で採取へ復帰します（エラー扱いにはなりません）。</li>
+      </ul>
+
+      <h2 id="warnings">6. 警告が付いた場合の原因と次回回避策</h2>
+      <p>自動検算やスクロール連続性の検証で 1 件でも警告が付いた試合は、<strong>警告付きローカル記録</strong> として保存され統計サイトへは送信されません。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>警告コード / 表示</th>
+              <th>主な原因</th>
+              <th>次回からの回避策</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>FF14 がフルスクリーンモードで動作しています（非対応）</code></td>
+              <td>FF14 が排他フルスクリーンモードになっている</td>
+              <td>ディスプレイ設定で「仮想フルスクリーンモード」または「ウィンドウモード」へ変更する</td>
+            </tr>
+            <tr>
+              <td><code>SCROLL_TOP_MISSING</code><br><code>SCROLL_BOTTOM_MISSING</code></td>
+              <td>スクロールの先頭（0%）または末尾（100%）まで到達する前に退出した</td>
+              <td>一番上から一番下まで確実に送り、最下部で 0.5 秒待ってから退出する</td>
+            </tr>
+            <tr>
+              <td><code>SCROLL_GAP_DETECTED</code></td>
+              <td>スクロール速度が速く、フレーム間の重複行が途切れた（行飛び）</td>
+              <td>ホイールを一気に回さず、半ページ（5〜7 行）ずつ 0.3〜0.5 秒止めて進める</td>
+            </tr>
+            <tr>
+              <td><code>BREAKDOWN_MISSING</code></td>
+              <td><code>i</code> ボタンを開かずに退出した、または表示時間が短すぎた</td>
+              <td><code>経過時間</code> 横の <code>i</code> ボタンを押し、内訳モーダルを 1〜2 秒表示してから閉じる</td>
+            </tr>
+            <tr>
+              <td><code>BREAKDOWN_SUM_MISMATCH</code><br><code>CARD_TOTAL_MISMATCH</code><br><code>RANK_ORDER_INVALID</code></td>
+              <td>テロップ・HUD・他ウィンドウが重なり、3GC スコアや内訳数値を誤読した</td>
+              <td>テロップが消えてから操作し、リザルトウィンドウに他 UI が重ならない位置へ配置する</td>
+            </tr>
+            <tr>
+              <td><code>CONSERVATION_OUTLIER</code><br><code>VALUE_OUT_OF_RANGE</code><br><code>LOW_OCR_CONFIDENCE</code></td>
+              <td>一部の数値が重なりや極端な透過・HDR 輝度差で正しく読めなかった</td>
+              <td>リザルトの背景や透過度を確認し、落ち着いて各位置で 0.3〜0.5 秒静止しながらスクロールする</td>
+            </tr>
+            <tr>
+              <td><code>PARTICIPANT_COUNT_OUT_OF_RANGE</code></td>
+              <td>参加者数が想定範囲外になった（スクロール途中で見切れ行の flicker が重なった等）</td>
+              <td>先頭〜末尾を半ページずつゆっくり送り、途中ソート変更をせずに記録する</td>
+            </tr>
+            <tr>
+              <td><code>NAME_COLLISION_RISK</code></td>
+              <td>ネームプレート依存 ON かつイニシャル短縮表示だった</td>
+              <td>リザルト下部の「ネームプレート設定に依存させる」のチェックを外す</td>
+            </tr>
+            <tr>
+              <td><code>UNKNOWN_JOB_DETECTED</code></td>
+              <td>ジョブアイコンが他 UI に隠れた、またはパッチ更新でアイコンが変わった</td>
+              <td>表の左端に UI を重ねないよう配置する。パッチ直後の場合はツール最新版を確認する</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="doc-pager" aria-label="ページ送り">
+        <a class="pager-link" href="../setup/">
+          <span class="pager-dir">← 前へ</span>
+          <span class="pager-title">導入・設定・更新ガイド</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../stats-and-auth/">
+          <span class="pager-dir">次へ →</span>
+          <span class="pager-title">全体統計比較・Lodestone 認証</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <img class="footer-sigil" src="../../assets/icon.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><span>ALLAGAN&nbsp;EYE&nbsp;STATS</span> · 戦績記録 — <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></p>
+    <p>FINAL FANTASY XIV は株式会社スクウェア・エニックスの登録商標です。</p>
+    <p>© SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+    <p class="footer-links">
+      <a href="../../">ホーム</a>
+      <a href="../setup/">導入・設定</a>
+      <a href="../../faq/">FAQ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="https://flstats.allaganeye.cc" target="_blank" rel="noopener">flstats.allaganeye.cc</a>
+      <a href="https://clip.allaganeye.cc" target="_blank" rel="noopener">clip.allaganeye.cc</a>
+      <a href="https://github.com/Idios/allaganeye-stats" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

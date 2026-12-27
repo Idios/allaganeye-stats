@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="アプリ画面イメージ：設定・統計サイト連携">
+  <rect width="800" height="500" rx="6" fill="#0f1420"/>
+  <!-- Titlebar -->
+  <rect width="800" height="28" rx="6" fill="#05070b"/>
+  <rect y="18" width="800" height="10" fill="#05070b"/>
+  <circle cx="18" cy="14" r="5" fill="#c8a35c"/>
+  <text x="30" y="18" font-family="sans-serif" font-size="11" fill="#d8cfbb">AllaganEye Stats</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="28" width="184" height="472" fill="#131926"/>
+  <line x1="184" y1="28" x2="184" y2="500" stroke="#c8a35c" stroke-opacity="0.2"/>
+  <text x="16" y="60" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#e8c47a">AllaganEye Stats</text>
+  <text x="16" y="77" font-family="monospace" font-size="10.5" fill="#9a9280">v0.1.0</text>
+  <text x="26" y="116" font-family="sans-serif" font-size="12" fill="#9a9280">ダッシュボード</text>
+  <text x="26" y="152" font-family="sans-serif" font-size="12" fill="#9a9280">戦績一覧</text>
+  <text x="26" y="184" font-family="sans-serif" font-size="12" fill="#9a9280">統計・全体比較</text>
+  <rect x="12" y="198" width="160" height="32" rx="5" fill="#1f283a" stroke="#c8a35c" stroke-opacity="0.35"/>
+  <text x="26" y="218" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f0e8d4">設定・統計サイト連携</text>
+
+  <!-- Main -->
+  <text x="206" y="62" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f0e8d4">設定・統計サイト連携</text>
+
+  <!-- Card 1: Upload & Auth -->
+  <rect x="206" y="80" width="574" height="142" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.22"/>
+  <text x="224" y="106" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e8c47a">統計サイトへの匿名戦績送信</text>
+  <rect x="224" y="118" width="14" height="14" rx="2" fill="#0a0e14" stroke="#8a7040"/>
+  <text x="246" y="130" font-family="sans-serif" font-size="11" fill="#d8cfbb">検算通過済みの Full 戦績データを自動送信する（初期値 OFF）</text>
+  <text x="224" y="154" font-family="sans-serif" font-size="10" fill="#9a9280">Lodestone「マイメニュー」→「マイキャラクター」の URL に表示される数値を入力（例：4424072）</text>
+  <rect x="224" y="168" width="248" height="32" rx="4" fill="#0a0e14" stroke="#c8a35c" stroke-opacity="0.3"/>
+  <text x="236" y="188" font-family="sans-serif" font-size="10.5" fill="#9a9280">Lodestone ID（例：4424072）</text>
+  <rect x="484" y="168" width="148" height="32" rx="4" fill="#c8a35c"/>
+  <text x="558" y="188" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0a0e14" text-anchor="middle">ワンタイムコード発行</text>
+
+  <!-- Card 2: Capture mode -->
+  <rect x="206" y="236" width="574" height="122" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.22"/>
+  <text x="224" y="262" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e8c47a">画面キャプチャ方式</text>
+  <text x="224" y="282" font-family="sans-serif" font-size="10" fill="#9a9280">基本は DXGI のままで問題ありません（FF14 は仮想フルスクリーン／ウィンドウモード必須）</text>
+  <circle cx="232" cy="306" r="6" fill="none" stroke="#4ac3d9" stroke-width="2"/>
+  <circle cx="232" cy="306" r="3" fill="#4ac3d9"/>
+  <text x="246" y="310" font-family="sans-serif" font-size="11" fill="#f0e8d4"><tspan font-weight="bold">DXGI Desktop Duplication（基本・推奨）</tspan> — 低負荷・OBS 併用にも最適</text>
+  <circle cx="232" cy="336" r="6" fill="none" stroke="#8a7040" stroke-width="1.6"/>
+  <text x="246" y="340" font-family="sans-serif" font-size="11" fill="#d8cfbb"><tspan font-weight="bold">Windows.Graphics.Capture（WGC・切替用）</tspan> — 警告バナー表示時や重なり用途向け</text>
+
+  <!-- Card 3: Screenshots -->
+  <rect x="206" y="372" width="574" height="108" rx="6" fill="#161d2c" stroke="#c8a35c" stroke-opacity="0.22"/>
+  <text x="224" y="398" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e8c47a">リザルト画面のスクリーンショット保存</text>
+  <rect x="224" y="410" width="14" height="14" rx="2" fill="#0a0e14" stroke="#8a7040"/>
+  <text x="246" y="422" font-family="sans-serif" font-size="11" fill="#d8cfbb">リザルト画面を画像（PNG）で自動保存する（既定 OFF・ローカル専用）</text>
+  <rect x="224" y="438" width="184" height="28" rx="4" fill="#232c3b" stroke="#c8a35c" stroke-opacity="0.4"/>
+  <text x="316" y="456" font-family="sans-serif" font-size="10.5" fill="#e8c47a" text-anchor="middle">screenshots フォルダを開く</text>
+</svg>
