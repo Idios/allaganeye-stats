@@ -82,6 +82,7 @@ jobs:
               "assets/hero.svg",
               "assets/divider.svg",
               "assets/x-logo.svg",
+              "assets/ogp.png",
               "assets/diagrams/result-areas.svg",
               "assets/diagrams/scroll-overlap.svg",
               "assets/diagrams/collection-flow.svg",
