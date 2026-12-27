@@ -14,7 +14,16 @@
   <meta property="og:description" content="FF14 フロントラインのリザルト画面を画面キャプチャで自動記録。未認証・データ送信なしでも個人分析と統計サイト全体集計の比較ができます。">
   <meta property="og:url" content="https://log.allaganeye.cc/">
   <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://log.allaganeye.cc/assets/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ALLAGAN EYE STATS — FF14 フロントライン戦績自動記録ツール">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AllaganEye Stats — FF14 フロントライン戦績自動記録ツール">
+  <meta name="twitter:description" content="FF14 フロントラインのリザルト画面を画面キャプチャで自動記録。未認証・データ送信なしでも個人分析と統計サイト全体集計の比較ができます。">
+  <meta name="twitter:image" content="https://log.allaganeye.cc/assets/ogp.png">
+  <meta name="twitter:image:alt" content="ALLAGAN EYE STATS — FF14 フロントライン戦績自動記録ツール">
   <link rel="stylesheet" href="./assets/style.css">
   <script type="application/ld+json">
   {
@@ -25,6 +34,7 @@
     "applicationCategory": "GameApplication",
     "softwareVersion": "0.1.0",
     "url": "https://log.allaganeye.cc/",
+    "image": "https://log.allaganeye.cc/assets/ogp.png",
     "downloadUrl": "https://log.allaganeye.cc/downloads/allaganeye-stats-v0.1.0-win64-portable.zip",
     "license": "https://opensource.org/licenses/MIT",
     "offers": {
@@ -88,6 +98,26 @@
           の全体集計との比較ができます。
         </p>
 
+        <div class="callout callout-warn" data-label="重要 · ご利用にあたって（自己責任）">
+          <p>
+            <strong>本ツールは、スクウェア・エニックス社が禁止・問題視する行為を行うツールではありません。</strong>
+            ゲームの改変・解析、自動操作、戦闘中の攻略補助、画面上へのオーバーレイ表示は一切行わず、試合終了後に表示されたリザルト画面を読み取って記録するだけの仕組みです。
+          </p>
+          <p>
+            ただし、FF14 公式およびプロデューサー兼ディレクター吉田直樹氏の声明（「外部ツールの使用について」）にあるとおり、運営側が非公式ツールを個別に公認することはないため、
+            <strong>公式公認ツールではなく各自の自己責任でお使いください</strong>（他プレイヤーへの誹謗中傷や晒し目的での利用はお控えください）。
+            詳しくは <a href="./privacy/#disclaimer">プライバシー・利用上の注意</a> をご覧ください。
+          </p>
+        </div>
+
+        <div class="callout callout-warn" data-label="ご注意 · 署名なし EXE / SMARTSCREEN">
+          <p>
+            <strong><code>allaganeye-stats.exe</code> はデジタル署名なし（未署名）のため、初回起動時に Windows の警告画面が表示されます。</strong><br>
+            「Windows によって PC が保護されました」と表示された場合は、ダウンロード元と下の SHA-256 一致確認を済ませたうえで、ZIP のプロパティで「許可する」にチェックを入れてから展開するか、警告画面の「詳細情報」→「実行」で起動してください。
+            詳しい手順は <a href="./guide/setup/#smartscreen">導入・設定ガイド「起動時に警告が出る理由と対処」</a> をご覧ください。
+          </p>
+        </div>
+
         <div class="cta-row">
           <a class="btn btn-primary" id="download-btn" href="https://log.allaganeye.cc/downloads/allaganeye-stats-v0.1.0-win64-portable.zip" download>ダウンロード (v0.1.0)</a>
           <a class="btn btn-secondary" href="./guide/capture/">確実な全リザルト収集ガイド</a>
@@ -126,26 +156,6 @@
               試合終了時にリザルト画面を 1〜2 秒表示するだけで自キャラ戦績を記録。<code>i</code> 内訳表示＋ゆっくりスクロールで全参加者データ（Full）も記録できます。
             </p>
           </div>
-        </div>
-
-        <div class="callout callout-warn" data-label="重要 · ご利用にあたって（自己責任）">
-          <p>
-            <strong>本ツールは、スクウェア・エニックス社が禁止・問題視する行為を行うツールではありません。</strong>
-            ゲームの改変・解析、自動操作、戦闘中の攻略補助、画面上へのオーバーレイ表示は一切行わず、試合終了後に表示されたリザルト画面を読み取って記録するだけの仕組みです。
-          </p>
-          <p>
-            ただし、FF14 公式およびプロデューサー兼ディレクター吉田直樹氏の声明（「外部ツールの使用について」）にあるとおり、運営側が非公式ツールを個別に公認することはないため、
-            <strong>公式公認ツールではなく各自の自己責任でお使いください</strong>（他プレイヤーへの誹謗中傷や晒し目的での利用はお控えください）。
-            詳しくは <a href="./privacy/#disclaimer">プライバシー・利用上の注意</a> をご覧ください。
-          </p>
-        </div>
-
-        <div class="callout callout-warn" data-label="ご注意 · 署名なし EXE / SMARTSCREEN">
-          <p>
-            <strong><code>allaganeye-stats.exe</code> はデジタル署名なし（未署名）のため、初回起動時に Windows の警告画面が表示されます。</strong><br>
-            「Windows によって PC が保護されました」と表示された場合は、ダウンロード元と下の SHA-256 一致確認を済ませたうえで、ZIP のプロパティで「許可する」にチェックを入れてから展開するか、警告画面の「詳細情報」→「実行」で起動してください。
-            詳しい手順は <a href="./guide/setup/#smartscreen">導入・設定ガイド「起動時に警告が出る理由と対処」</a> をご覧ください。
-          </p>
         </div>
 
         <div class="callout callout-info" data-label="必須設定 · SCREEN MODE">
