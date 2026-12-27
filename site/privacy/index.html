@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>プライバシー・規約遵守・改ざん抑止方針 — AllaganEye Stats</title>
-  <meta name="description" content="AllaganEye Stats のプライバシー保護方針、保存・送信データの範囲一覧、非侵入・ゲーム規約配慮、改ざん抑止ポリシー、ライセンス表記。">
+  <title>プライバシー・利用上の注意・改ざん抑止方針 — AllaganEye Stats</title>
+  <meta name="description" content="AllaganEye Stats の FF14 公式声明を踏まえた利用上の注意（自己責任）、署名なし EXE の警告案内、プライバシー保護方針、保存・送信データの範囲一覧、改ざん抑止ポリシー。">
   <meta name="theme-color" content="#0a0e14">
   <link rel="canonical" href="https://log.allaganeye.cc/privacy/">
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AllaganEye Stats">
-  <meta property="og:title" content="プライバシー・規約遵守・改ざん抑止方針 — AllaganEye Stats">
-  <meta property="og:description" content="他プレイヤー名・ワールド名の非保存、保存/送信データの境界、非侵入設計、改ざん抑止ポリシー。">
+  <meta property="og:title" content="プライバシー・利用上の注意・改ざん抑止方針 — AllaganEye Stats">
+  <meta property="og:description" content="FF14 公式声明を踏まえた自己責任での利用方針、他プレイヤー名・ワールド名の非保存、保存/送信データの境界、非侵入設計。">
   <meta property="og:url" content="https://log.allaganeye.cc/privacy/">
   <meta property="og:locale" content="ja_JP">
   <link rel="stylesheet" href="../assets/style.css">
@@ -62,7 +62,7 @@
         </section>
         <section class="nav-group">
           <h2>方針・履歴</h2>
-          <a class="active" aria-current="page" href="./">プライバシー・規約遵守</a>
+          <a class="active" aria-current="page" href="./">プライバシー・利用上の注意</a>
           <a href="../changelog/">更新履歴</a>
         </section>
       </nav>
@@ -74,12 +74,65 @@
     </aside>
 
     <main id="main" class="prose prose--doc">
-      <h1>プライバシー・規約遵守・改ざん抑止方針</h1>
+      <h1>プライバシー・利用上の注意・改ざん抑止方針</h1>
       <p class="page-lead">
-        AllaganEye Stats は、他のプレイヤーのプライバシー保護・FF14 利用規約への配慮・統計データの公平性を設計上の絶対条件として構築されています。
+        AllaganEye Stats は、他のプレイヤーのプライバシー保護・FF14 のルールへの配慮・統計データの公平性を重視して作られた非公式ツールです。
       </p>
 
-      <h2 id="privacy">1. プライバシー保護（他プレイヤー情報の徹底非保存）</h2>
+      <h2 id="disclaimer">1. ご利用にあたって（FF14 規約・公式声明と自己責任）</h2>
+      <div class="callout callout-warn" data-label="重要 · 自己責任でのご利用">
+        <p>
+          <strong>本ツールは、スクウェア・エニックス社が禁止・問題視している行為を行うツールではありません。</strong>
+          ただし、FF14 の利用規約およびプロデューサー兼ディレクター吉田直樹氏の公式声明（「外部ツールの使用について」）にあるとおり、運営側が非公式のユーティリティに個別の「OK／公認」を出すことはありません。
+        </p>
+        <p>
+          そのため、本ツールは <strong>スクウェア・エニックス社公認ではなく、各自の自己責任でお使いいただく非公式ツール</strong> です。最終的な判断は運営側に委ねられる点をご理解のうえご利用ください。
+        </p>
+      </div>
+
+      <p>人間が試合終了後のリザルト画面を目視でメモ帳や表計算ソフトへ書き写す作業を、画面読み取りで代わりに行う仕組みに近いツールです。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>FF14 公式が禁止・特に問題視する行為</th>
+              <th>本ツールの動作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ゲームデータの改変・メモリ読取・通信解析</td>
+              <td><span class="badge badge-ok">行いません</span> OBS 等の録画ソフトと同じく、画面に表示された映像を見るだけです。</td>
+            </tr>
+            <tr>
+              <td>自動操作（Bot・マクロ・自動スクロール等）</td>
+              <td><span class="badge badge-ok">行いません</span> 画面のスクロールやボタン操作はすべてユーザー手動です。</td>
+            </tr>
+            <tr>
+              <td>画面上へのオーバーレイ・HUD 改変・前面割り込み</td>
+              <td><span class="badge badge-ok">行いません</span> ゲームとは別の通常デスクトップウィンドウとして表示します。</td>
+            </tr>
+            <tr>
+              <td>戦闘中の攻略補助（DPS 計測・ギミック通知等）</td>
+              <td><span class="badge badge-ok">行いません</span> 試合終了後に公式 UI が表示するリザルト画面のみを事後記録します。</td>
+            </tr>
+            <tr>
+              <td>他プレイヤー情報の保存・晒し</td>
+              <td><span class="badge badge-ok">行いません</span> 他プレイヤー名・ワールド名は保存も送信もせず試合確定時に破棄します。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <ul>
+          <li><strong>マナー・使い方への配慮</strong>：ゲーム内チャットや SNS 等で他プレイヤーへの誹謗中傷・晒し行為を行わないでください。</li>
+          <li><strong>署名なし（未署名）実行ファイルについて</strong>：<code>allaganeye-stats.exe</code> は商用コード署名を行っていないため、初回起動時に Windows の警告画面（「Windows によって PC が保護されました」）が表示されます。詳しい対処手順は <a href="../guide/setup/#smartscreen">起動時に Windows の警告が出る理由と対処</a> をご覧ください。</li>
+        </ul>
+      </div>
+
+      <h2 id="privacy">2. プライバシー保護（他プレイヤー情報の徹底非保存）</h2>
       <div class="card">
         <ul>
           <li><strong>他プレイヤーのキャラクター名・ワールド名は一切保存・送信しません</strong>：スクロール中の同一行判定（オンメモリ名寄せ）のみに一時利用し、試合確定と同時にメモリ上から破棄します。ローカル DB のテーブル定義自体に他プレイヤー名の列が存在しません。</li>
@@ -90,7 +143,7 @@
         </ul>
       </div>
 
-      <h2 id="data-scope">2. 保存・送信データの範囲一覧</h2>
+      <h2 id="data-scope">3. 保存・送信データの範囲一覧</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -135,7 +188,7 @@
         </table>
       </div>
 
-      <h2 id="non-intrusive">3. 非侵入・ゲーム規約配慮</h2>
+      <h2 id="non-intrusive">4. ゲームへの非干渉設計（技術的な詳細）</h2>
       <div class="card">
         <ul>
           <li>ゲームプロセスのオープン、メモリ読み取り、クライアントファイルの改変、通信パケット監視は一切行いません。</li>
@@ -144,7 +197,7 @@
         </ul>
       </div>
 
-      <h2 id="anti-tampering">4. 改ざん抑止とデータ信頼性</h2>
+      <h2 id="anti-tampering">5. 改ざん抑止とデータ信頼性</h2>
       <div class="card">
         <ul>
           <li><strong>オフライン取込の不実装</strong>：録画動画やスクリーンショット画像からの戦績インポート機能は将来も含め実装しません。</li>
@@ -153,7 +206,7 @@
         </ul>
       </div>
 
-      <h2 id="license">5. ライセンス・権利表記</h2>
+      <h2 id="license">6. ライセンス・権利表記</h2>
       <div class="card">
         <p>
           AllaganEye Stats は <a href="https://github.com/Idios/allaganeye-stats/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> のもとで公開されています。
